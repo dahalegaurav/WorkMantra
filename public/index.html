@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BriefPilot — Creative Business Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">G</div>
+            <div>
+                <h2>GAURAV <span>.</span></h2>
+                <small>CRETAED BY TASKMANTRA</small>
+            </div>
+        </div>
+
+        <button id="newChat" class="new-chat">
+            <span>＋</span> Start a new project
+        </button>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a class="nav-item active" href="#" data-section="assistant">
+                <span class="nav-icon">✳</span>
+                AI Workspace
+                <span class="nav-arrow">↗</span>
+            </a>
+
+            <a class="nav-item" href="#" data-section="email">
+                <span class="nav-icon">✉</span>
+                Email Studio
+            </a>
+
+            <a class="nav-item" href="#" data-section="proposal">
+                <span class="nav-icon">▤</span>
+                Proposal Studio
+            </a>
+
+            <a class="nav-item" href="#" data-section="resume">
+                <span class="nav-icon">▧</span>
+                Resume Studio
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="plan-card">
+                <div class="plan-icon">✦</div>
+                <div>
+                    <strong>Local AI workspace</strong>
+                    <small>Private development mode</small>
+                </div>
+                <span class="online-dot"></span>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">G</div>
+                <div>
+                    <strong>My Workspace</strong>
+                    <small>Personal account</small>
+                </div>
+                <span class="profile-menu">•••</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">WORKSPACE / <strong>AI STUDIO</strong></div>
+                <h3>Creative workspace</h3>
+            </div>
+
+            <div class="topbar-right">
+                <span class="local-badge">
+                    <span class="online-dot"></span>
+                    Local AI active
+                </span>
+                <div class="top-avatar">G</div>
+            </div>
+        </header>
+
+        <section class="workspace-content">
+
+            <div class="welcome-section" id="welcome">
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    YOUR BUSINESS, BETTER WRITTEN
+                </div>
+
+                <h1>Ideas into words.<br>
+                    <span>Work into results.</span>
+                </h1>
+
+                <p class="welcome-description">
+                    Your creative workspace for professional writing,
+                    proposals and everyday business tasks.
+                </p>
+
+                <div class="section-heading">
+                    <span>WHAT WOULD YOU LIKE TO CREATE?</span>
+                    <span class="heading-line"></span>
+                </div>
+
+                <div class="suggestion-grid">
+
+                    <button class="suggestion suggestion-coral"
+                        data-prompt="Write a short professional email thanking my customer.">
+                        <span class="suggestion-icon">✉</span>
+                        <span class="suggestion-title">Write an email</span>
+                        <span class="suggestion-description">Clear and professional communication</span>
+                        <span class="suggestion-arrow">↗</span>
+                    </button>
+
+                    <button class="suggestion suggestion-mint"
+                        data-prompt="Create a professional business project proposal template.">
+                        <span class="suggestion-icon">▤</span>
+                        <span class="suggestion-title">Create a proposal</span>
+                        <span class="suggestion-description">Turn project ideas into proposals</span>
+                        <span class="suggestion-arrow">↗</span>
+                    </button>
+
+                    <button class="suggestion suggestion-lavender"
+                        data-prompt="Help me create a professional resume structure.">
+                        <span class="suggestion-icon">▧</span>
+                        <span class="suggestion-title">Build a resume</span>
+                        <span class="suggestion-description">Present your experience clearly</span>
+                        <span class="suggestion-arrow">↗</span>
+                    </button>
+
+                    <button class="suggestion suggestion-yellow"
+                        data-prompt="Improve the grammar and professionalism of this message: ">
+                        <span class="suggestion-icon">✎</span>
+                        <span class="suggestion-title">Improve my writing</span>
+                        <span class="suggestion-description">Rewrite, shorten and polish text</span>
+                        <span class="suggestion-arrow">↗</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <section class="chat-section" id="chatArea">
+                <div id="messages"></div>
+            </section>
+
+            <div class="composer-area">
+                <div class="composer">
+                    <textarea
+                        id="userInput"
+                        rows="1"
+                        placeholder="Tell BriefPilot what you want to create..."
+                    ></textarea>
+
+                    <button id="sendBtn" class="send-button" aria-label="Send message">
+                        ↗
+                    </button>
+                </div>
+
+                <div class="composer-footer">
+                    <span>✦ POWERED BY YOUR LOCAL AI</span>
+                    <span>AI CAN MAKE MISTAKES. REVIEW IMPORTANT CONTENT.</span>
+                </div>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

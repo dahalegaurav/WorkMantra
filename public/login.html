@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkMantra | Welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      background: #f5f5ed;
+      color: #173c32;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+    }
+
+    .layout {
+      width: 100%;
+      max-width: 1050px;
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #fff;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 20px 70px #173c3215;
+    }
+
+    .left {
+      background: #173c32;
+      color: white;
+      padding: 55px 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font: 700 27px 'Space Grotesk';
+      letter-spacing: -1px;
+    }
+
+    .brand span { color: #b8e3a9; }
+
+    .hero h1 {
+      font: 700 43px/1.15 'Space Grotesk';
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: #c2d5cb;
+      line-height: 1.8;
+      max-width: 370px;
+    }
+
+    .features {
+      display: grid;
+      gap: 16px;
+      margin-top: 35px;
+    }
+
+    .feature {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: #e3eee7;
+      font-size: 14px;
+    }
+
+    .check {
+      background: #b8e3a9;
+      color: #173c32;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+    }
+
+    .left small { color: #9db9aa; }
+
+    .right {
+      padding: 55px 55px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .right h2 {
+      font: 700 32px 'Space Grotesk';
+      margin-bottom: 9px;
+    }
+
+    .subtitle {
+      color: #78867e;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .tabs {
+      display: flex;
+      background: #f1f4ef;
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 27px;
+    }
+
+    .tabs button {
+      flex: 1;
+      padding: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      font-weight: 600;
+      cursor: pointer;
+      color: #718078;
+      font-family: inherit;
+    }
+
+    .tabs button.active {
+      background: white;
+      color: #173c32;
+      box-shadow: 0 2px 8px #0000000c;
+    }
+
+    .field { margin-bottom: 18px; }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid #dfe5df;
+      border-radius: 9px;
+      outline: none;
+      font: inherit;
+      background: #fff;
+    }
+
+    .field input:focus {
+      border-color: #34785d;
+      box-shadow: 0 0 0 3px #34785d18;
+    }
+
+    .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #718078;
+      margin: 5px 0 23px;
+    }
+
+    .options a, .switch a {
+      color: #34785d;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .primary {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 9px;
+      background: #173c32;
+      color: white;
+      font: 700 15px 'DM Sans';
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .primary:hover { background: #285b49; transform: translateY(-1px); }
+
+    .switch {
+      text-align: center;
+      font-size: 13px;
+      color: #78867e;
+      margin-top: 24px;
+    }
+
+    .hidden { display: none; }
+
+    @media(max-width: 750px) {
+      .layout { grid-template-columns: 1fr; }
+      .left { display: none; }
+      .right { padding: 40px 25px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="layout">
+    <section class="left">
+      <div class="brand">Work<span>Mantra.</span></div>
+
+      <div class="hero">
+        <h1>Work smarter.<br>Achieve more.</h1>
+        <p>Your intelligent workspace for writing, planning, creating and getting work done with AI.</p>
+
+        <div class="features">
+          <div class="feature"><span class="check">✓</span> AI-powered workspace</div>
+          <div class="feature"><span class="check">✓</span> Professional writing tools</div>
+          <div class="feature"><span class="check">✓</span> One workspace, endless possibilities</div>
+        </div>
+      </div>
+
+      <small>© 2026 WorkMantra. All rights reserved.</small>
+    </section>
+
+    <section class="right">
+      <h2 id="heading">Welcome back</h2>
+      <p class="subtitle" id="subtitle">Sign in to continue to your workspace.</p>
+
+      <div class="tabs">
+        <button class="active" id="loginTab" onclick="showLogin()">Login</button>
+        <button id="registerTab" onclick="showRegister()">Create account</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label>Email address</label>
+          <input type="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          <input type="password" placeholder="Enter your password" required>
+        </div>
+
+        <div class="options">
+          <label><input type="checkbox"> Remember me</label>
+          <a href="#" onclick="return false">Forgot password?</a>
+        </div>
+
+        <button class="primary" type="submit">Login to WorkMantra →</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <div class="field">
+          <label>Full name</label>
+          <input type="text" placeholder="Your full name" required>
+        </div>
+
+        <div class="field">
+          <label>Email address</label>
+          <input type="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="field">
+          <label>Create password</label>
+          <input type="password" placeholder="Create a password" required>
+        </div>
+
+        <div class="field">
+          <label>Confirm password</label>
+          <input type="password" placeholder="Confirm your password" required>
+        </div>
+
+        <button class="primary" type="submit">Create my account →</button>
+      </form>
+
+      <p class="switch" id="switchText">
+        Don't have an account? <a onclick="showRegister()">Create account</a>
+      </p>
+    </section>
+  </main>
+<script>
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+
+function showLogin() {
+    loginForm.classList.remove("hidden");
+    registerForm.classList.add("hidden");
+
+    document.getElementById("heading").textContent = "Welcome back";
+    document.getElementById("subtitle").textContent =
+        "Sign in to continue to your workspace.";
+
+    document.getElementById("loginTab").classList.add("active");
+    document.getElementById("registerTab").classList.remove("active");
+
+    document.getElementById("switchText").innerHTML =
+        `Don't have an account? <a onclick="showRegister()">Create account</a>`;
+}
+
+function showRegister() {
+    loginForm.classList.add("hidden");
+    registerForm.classList.remove("hidden");
+
+    document.getElementById("heading").textContent = "Create account";
+    document.getElementById("subtitle").textContent =
+        "Start your journey with WorkMantra.";
+
+    document.getElementById("registerTab").classList.add("active");
+    document.getElementById("loginTab").classList.remove("active");
+
+    document.getElementById("switchText").innerHTML =
+        `Already have an account? <a onclick="showLogin()">Login</a>`;
+}
+
+// Login button redirects to dashboard
+loginForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    window.location.href = "/index.html";
+});
+
+// Registration is UI-only for now
+registerForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    alert("Registration UI is ready. Backend will be added later.");
+});
+</script>
+
+</body>
+</html>
