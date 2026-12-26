@@ -252,3 +252,1072 @@ newChat.addEventListener("click", () => {
 });
 
 console.log("BriefPilot AI Agent frontend loaded successfully!");
+
+
+
+// ========================================
+// MODULE 2 - WORKSPACE NAVIGATION
+// ========================================
+
+
+// ========================================
+// WORKMANTRA WORKSPACE NAVIGATION
+// ========================================
+
+const emailStudio = document.getElementById("emailStudio");
+
+const proposalStudio = document.getElementById("proposalStudio");
+
+const composerArea = document.querySelector(".composer-area");
+
+const navItems = document.querySelectorAll(".nav-item");
+
+function switchWorkspace(section) {
+
+    const supportedSections = [
+        "assistant",
+        "email",
+        "proposal"
+    ];
+
+    if (!supportedSections.includes(section)) {
+        return;
+    }
+
+    // Hide all workspaces
+
+    welcome.style.display = "none";
+    chatArea.style.display = "none";
+    composerArea.style.display = "none";
+
+    emailStudio.hidden = true;
+    proposalStudio.hidden = true;
+
+    // AI Workspace
+
+    if (section === "assistant") {
+
+        welcome.style.display =
+            messages.children.length === 0 ? "" : "none";
+
+        chatArea.style.display = "";
+        composerArea.style.display = "";
+
+    }
+
+    // Email Studio
+
+    else if (section === "email") {
+
+        emailStudio.hidden = false;
+
+    }
+
+    // Proposal Studio
+
+    else if (section === "proposal") {
+
+        proposalStudio.hidden = false;
+
+    }
+
+    // Update active sidebar item
+
+    navItems.forEach(item => {
+
+        item.classList.toggle(
+            "active",
+            item.dataset.section === section
+        );
+
+    });
+
+}
+
+// Sidebar Navigation Events
+
+navItems.forEach(item => {
+
+    item.addEventListener("click", event => {
+
+        const section = item.dataset.section;
+
+        if (
+            section === "assistant" ||
+            section === "email" ||
+            section === "proposal"
+        ) {
+
+            event.preventDefault();
+
+            switchWorkspace(section);
+
+        }
+
+    });
+
+});
+
+// New Chat Navigation
+
+newChat.addEventListener("click", () => {
+
+    switchWorkspace("assistant");
+
+});
+
+console.log("WorkMantra workspace navigation loaded!");
+
+
+// ========================================
+// MODULE 2 - EMAIL STUDIO GENERATION
+// ========================================
+
+const emailPurpose = document.getElementById("emailPurpose");
+const emailRecipient = document.getElementById("emailRecipient");
+const emailSubject = document.getElementById("emailSubject");
+const emailInstructions = document.getElementById("emailInstructions");
+const emailTone = document.getElementById("emailTone");
+const emailLength = document.getElementById("emailLength");
+
+const generateEmailBtn = document.getElementById("generateEmail");
+const emailOutput = document.getElementById("emailOutput");
+const emailStatus = document.getElementById("emailStatus");
+
+let isEmailGenerating = false;
+
+// Generate email using AI
+async function generateEmail() {
+
+    if (isEmailGenerating) return;
+
+    const instructions = emailInstructions.value.trim();
+
+    // Validate instructions
+    if (!instructions) {
+        emailStatus.textContent =
+            "Please enter your email instructions.";
+
+        emailStatus.style.color = "#C0392B";
+
+        emailInstructions.focus();
+        return;
+    }
+
+    // Collect email form data
+    const emailData = {
+        purpose: emailPurpose.value,
+        recipient: emailRecipient.value.trim(),
+        subject: emailSubject.value.trim(),
+        instructions: instructions,
+        tone: emailTone.value,
+        length: emailLength.value
+    };
+
+    // Loading state
+    isEmailGenerating = true;
+
+    generateEmailBtn.disabled = true;
+    generateEmailBtn.textContent = "Generating Email...";
+
+    emailStatus.textContent =
+        "WorkMantra AI is preparing your email...";
+
+    emailStatus.style.color = "#688075";
+
+    try {
+
+        const response = await fetch("/api/email/generate", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(emailData)
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || "Email generation failed."
+            );
+        }
+
+        if (
+            typeof data.aiResponse !== "string" ||
+            !data.aiResponse.trim()
+        ) {
+            throw new Error("AI returned an empty response.");
+        }
+
+        // Display generated email
+        emailOutput.value = data.aiResponse;
+
+        emailStatus.textContent =
+            "Email generated successfully!";
+
+        emailStatus.style.color = "#35634C";
+
+    } catch (error) {
+
+        emailStatus.textContent = error.message;
+        emailStatus.style.color = "#C0392B";
+
+        console.error("Email Studio Error:", error);
+
+    } finally {
+
+        isEmailGenerating = false;
+
+        generateEmailBtn.disabled = false;
+        generateEmailBtn.textContent = "Generate Email";
+
+    }
+
+}
+
+// Generate Email button event
+generateEmailBtn.addEventListener("click", generateEmail);
+
+console.log("WorkMantra Email Studio loaded successfully!");
+
+
+// ========================================
+// MODULE 2 - EMAIL EDITING ACTIONS
+// ========================================
+
+const rewriteEmailBtn = document.getElementById("rewriteEmail");
+const improveEmailBtn = document.getElementById("improveEmail");
+
+async function editEmail(action) {
+
+    if (isEmailGenerating) return;
+
+    const email = emailOutput.value.trim();
+
+    if (!email) {
+        emailStatus.textContent =
+            "Please generate an email first.";
+
+        emailStatus.style.color = "#C0392B";
+        return;
+    }
+
+    isEmailGenerating = true;
+
+    generateEmailBtn.disabled = true;
+    rewriteEmailBtn.disabled = true;
+    improveEmailBtn.disabled = true;
+
+    emailStatus.textContent =
+        action === "rewrite"
+            ? "Rewriting your email..."
+            : "Improving your email...";
+
+    emailStatus.style.color = "#688075";
+
+    try {
+
+        const response = await fetch("/api/email/edit", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                email: email,
+                action: action,
+                tone: emailTone.value,
+                length: emailLength.value
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || "Email editing failed."
+            );
+        }
+
+        if (
+            typeof data.aiResponse !== "string" ||
+            !data.aiResponse.trim()
+        ) {
+            throw new Error("AI returned an empty response.");
+        }
+
+        emailOutput.value = data.aiResponse;
+
+        emailStatus.textContent =
+            action === "rewrite"
+                ? "Email rewritten successfully!"
+                : "Email improved successfully!";
+
+        emailStatus.style.color = "#35634C";
+
+    } catch (error) {
+
+        emailStatus.textContent = error.message;
+        emailStatus.style.color = "#C0392B";
+
+    } finally {
+
+        isEmailGenerating = false;
+
+        generateEmailBtn.disabled = false;
+        rewriteEmailBtn.disabled = false;
+        improveEmailBtn.disabled = false;
+
+    }
+
+}
+
+rewriteEmailBtn.addEventListener("click", () => {
+    editEmail("rewrite");
+});
+
+improveEmailBtn.addEventListener("click", () => {
+    editEmail("improve");
+});
+
+
+
+// ========================================
+// MODULE 2 - REGENERATE AND COPY
+// ========================================
+
+const regenerateEmailBtn = document.getElementById("regenerateEmail");
+const copyEmailBtn = document.getElementById("copyEmail");
+
+// Regenerate Email
+regenerateEmailBtn.addEventListener("click", async () => {
+
+    if (isEmailGenerating) return;
+
+    if (!emailOutput.value.trim()) {
+
+        emailStatus.textContent =
+            "Please generate an email first.";
+
+        emailStatus.style.color = "#C0392B";
+        return;
+    }
+
+    regenerateEmailBtn.disabled = true;
+    regenerateEmailBtn.textContent = "Regenerating...";
+
+    try {
+
+        await generateEmail();
+
+    } finally {
+
+        regenerateEmailBtn.disabled = false;
+        regenerateEmailBtn.textContent = "Regenerate";
+
+    }
+
+});
+
+// Copy Email
+copyEmailBtn.addEventListener("click", async () => {
+
+    const email = emailOutput.value.trim();
+
+    if (!email) {
+
+        emailStatus.textContent =
+            "No email available to copy.";
+
+        emailStatus.style.color = "#C0392B";
+        return;
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(email);
+
+        copyEmailBtn.textContent = "Copied!";
+        copyEmailBtn.disabled = true;
+
+        emailStatus.textContent =
+            "Email copied to clipboard successfully!";
+
+        emailStatus.style.color = "#35634C";
+
+        setTimeout(() => {
+
+            copyEmailBtn.textContent = "Copy";
+            copyEmailBtn.disabled = false;
+
+        }, 2000);
+
+    } catch (error) {
+
+        emailStatus.textContent =
+            "Unable to copy email. Please copy manually.";
+
+        emailStatus.style.color = "#C0392B";
+
+        console.error("Clipboard Error:", error);
+
+    }
+
+});
+
+console.log("WorkMantra Regenerate and Copy loaded!");
+
+
+
+// ========================================
+// MODULE 3 - PROPOSAL STUDIO GENERATION
+// ========================================
+
+// Proposal Input Fields
+
+const proposalType = document.getElementById("proposalType");
+
+const proposalTitle = document.getElementById("proposalTitle");
+
+const proposalClient = document.getElementById("proposalClient");
+
+const proposalCompany = document.getElementById("proposalCompany");
+
+const proposalDescription = document.getElementById("proposalDescription");
+
+const proposalScope = document.getElementById("proposalScope");
+
+const proposalBudget = document.getElementById("proposalBudget");
+
+const proposalTimeline = document.getElementById("proposalTimeline");
+
+const proposalTone = document.getElementById("proposalTone");
+
+const proposalLength = document.getElementById("proposalLength");
+
+// Proposal Output and Status
+
+const proposalOutput = document.getElementById("proposalOutput");
+
+const proposalStatus = document.getElementById("proposalStatus");
+
+const generateProposalBtn = document.getElementById("generateProposal");
+
+// Loading State
+
+let isProposalGenerating = false;
+
+// Generate Proposal Function
+
+async function generateProposal() {
+
+    if (isProposalGenerating) return;
+
+    const description = proposalDescription.value.trim();
+
+    // Validate Required Field
+
+    if (!description) {
+
+        proposalStatus.textContent =
+            "Please enter a project description.";
+
+        proposalStatus.style.color = "#C0392B";
+
+        proposalDescription.focus();
+
+        return;
+
+    }
+
+    // Collect Proposal Information
+
+    const proposalData = {
+
+        type: proposalType.value,
+
+        title: proposalTitle.value.trim(),
+
+        client: proposalClient.value.trim(),
+
+        company: proposalCompany.value.trim(),
+
+        description: description,
+
+        scope: proposalScope.value.trim(),
+
+        budget: proposalBudget.value.trim(),
+
+        timeline: proposalTimeline.value.trim(),
+
+        tone: proposalTone.value,
+
+        length: proposalLength.value
+
+    };
+
+    // Start Loading
+
+    isProposalGenerating = true;
+
+    generateProposalBtn.disabled = true;
+
+    generateProposalBtn.textContent =
+        "Generating Proposal...";
+
+    proposalStatus.textContent =
+        "WorkMantra AI is preparing your proposal. Please wait...";
+
+    proposalStatus.style.color = "#688075";
+
+    try {
+
+        // Send Request to Backend
+
+        const response = await fetch(
+            "/api/proposal/generate",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(proposalData)
+            }
+        );
+
+        const data = await response.json();
+
+        // Validate API Response
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.message || "Proposal generation failed."
+            );
+
+        }
+
+        if (
+            typeof data.aiResponse !== "string" ||
+            !data.aiResponse.trim()
+        ) {
+
+            throw new Error(
+                "AI returned an empty proposal."
+            );
+
+        }
+
+        // Display Generated Proposal
+
+        proposalOutput.value = data.aiResponse;
+
+        proposalOutput.scrollTop = 0;
+
+        proposalStatus.textContent =
+            "Proposal generated successfully!";
+
+        proposalStatus.style.color = "#35634C";
+
+    } catch (error) {
+
+        proposalStatus.textContent = error.message;
+
+        proposalStatus.style.color = "#C0392B";
+
+        console.error(
+            "Proposal Studio Error:",
+            error
+        );
+
+    } finally {
+
+        // Restore Button State
+
+        isProposalGenerating = false;
+
+        generateProposalBtn.disabled = false;
+
+        generateProposalBtn.textContent =
+            "Generate Proposal";
+
+    }
+
+}
+
+// Generate Button Event
+
+generateProposalBtn.addEventListener(
+    "click",
+    generateProposal
+);
+
+console.log(
+    "WorkMantra Proposal Studio loaded successfully!"
+);
+
+
+// ========================================
+// MODULE 3 - REWRITE AND IMPROVE
+// ========================================
+
+const rewriteProposalBtn =
+    document.getElementById("rewriteProposal");
+
+const improveProposalBtn =
+    document.getElementById("improveProposal");
+
+// Edit Proposal Function
+
+async function editProposal(action) {
+
+    if (isProposalGenerating) return;
+
+    const proposal = proposalOutput.value.trim();
+
+    // Validate Existing Proposal
+
+    if (!proposal) {
+
+        proposalStatus.textContent =
+            "Please generate or enter a proposal first.";
+
+        proposalStatus.style.color = "#C0392B";
+
+        return;
+
+    }
+
+    // Start Loading State
+
+    isProposalGenerating = true;
+
+    generateProposalBtn.disabled = true;
+
+    rewriteProposalBtn.disabled = true;
+
+    improveProposalBtn.disabled = true;
+
+    // Update Button and Status
+
+    if (action === "rewrite") {
+
+        rewriteProposalBtn.textContent = "Rewriting...";
+
+        proposalStatus.textContent =
+            "WorkMantra AI is rewriting your proposal...";
+
+    } else {
+
+        improveProposalBtn.textContent = "Improving...";
+
+        proposalStatus.textContent =
+            "WorkMantra AI is improving your proposal...";
+
+    }
+
+    proposalStatus.style.color = "#688075";
+
+    try {
+
+        // Send Request to Backend
+
+        const response = await fetch(
+            "/api/proposal/edit",
+            {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    proposal: proposal,
+
+                    action: action,
+
+                    tone: proposalTone.value,
+
+                    length: proposalLength.value
+
+                })
+
+            }
+        );
+
+        const data = await response.json();
+
+        // Validate API Response
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.message || "Proposal editing failed."
+            );
+
+        }
+
+        if (
+            typeof data.aiResponse !== "string" ||
+            !data.aiResponse.trim()
+        ) {
+
+            throw new Error(
+                "AI returned an empty proposal."
+            );
+
+        }
+
+        // Display Updated Proposal
+
+        proposalOutput.value = data.aiResponse;
+
+        proposalOutput.scrollTop = 0;
+
+        proposalStatus.textContent =
+            action === "rewrite"
+                ? "Proposal rewritten successfully!"
+                : "Proposal improved successfully!";
+
+        proposalStatus.style.color = "#35634C";
+
+    } catch (error) {
+
+        proposalStatus.textContent = error.message;
+
+        proposalStatus.style.color = "#C0392B";
+
+        console.error(
+            "Proposal Editing Error:",
+            error
+        );
+
+    } finally {
+
+        // Restore All Button States
+
+        isProposalGenerating = false;
+
+        generateProposalBtn.disabled = false;
+
+        rewriteProposalBtn.disabled = false;
+
+        improveProposalBtn.disabled = false;
+
+        rewriteProposalBtn.textContent = "Rewrite";
+
+        improveProposalBtn.textContent = "Improve";
+
+    }
+
+}
+
+// Rewrite Button Event
+
+rewriteProposalBtn.addEventListener(
+    "click",
+    () => editProposal("rewrite")
+);
+
+// Improve Button Event
+
+improveProposalBtn.addEventListener(
+    "click",
+    () => editProposal("improve")
+);
+
+console.log(
+    "WorkMantra Proposal Rewrite and Improve loaded!"
+);
+
+
+// ========================================
+// MODULE 3 - REGENERATE AND COPY
+// ========================================
+
+const regenerateProposalBtn =
+    document.getElementById("regenerateProposal");
+
+const copyProposalBtn =
+    document.getElementById("copyProposal");
+
+// ========================================
+// REGENERATE PROPOSAL
+// ========================================
+
+regenerateProposalBtn.addEventListener(
+    "click",
+    async () => {
+
+        if (isProposalGenerating) return;
+
+        // Validate Existing Proposal
+
+        if (!proposalOutput.value.trim()) {
+
+            proposalStatus.textContent =
+                "Please generate a proposal first.";
+
+            proposalStatus.style.color = "#C0392B";
+
+            return;
+
+        }
+
+        // Start Loading State
+
+        regenerateProposalBtn.disabled = true;
+
+        regenerateProposalBtn.textContent =
+            "Regenerating...";
+
+        rewriteProposalBtn.disabled = true;
+
+        improveProposalBtn.disabled = true;
+
+        try {
+
+            // Reuse Existing Generation Function
+
+            await generateProposal();
+
+        } finally {
+
+            // Restore Button States
+
+            regenerateProposalBtn.disabled = false;
+
+            regenerateProposalBtn.textContent =
+                "Regenerate";
+
+            rewriteProposalBtn.disabled = false;
+
+            improveProposalBtn.disabled = false;
+
+        }
+
+    }
+);
+
+// ========================================
+// COPY PROPOSAL
+// ========================================
+
+copyProposalBtn.addEventListener(
+    "click",
+    async () => {
+
+        if (isProposalGenerating) return;
+
+        const proposal = proposalOutput.value;
+
+        // Validate Proposal Content
+
+        if (!proposal.trim()) {
+
+            proposalStatus.textContent =
+                "No proposal available to copy.";
+
+            proposalStatus.style.color = "#C0392B";
+
+            return;
+
+        }
+
+        try {
+
+            // Copy Complete Proposal
+
+            await navigator.clipboard.writeText(
+                proposal
+            );
+
+            // Display Success Message
+
+            copyProposalBtn.textContent = "Copied!";
+
+            copyProposalBtn.disabled = true;
+
+            proposalStatus.textContent =
+                "Proposal copied to clipboard successfully!";
+
+            proposalStatus.style.color = "#35634C";
+
+            // Restore Button After 2 Seconds
+
+            setTimeout(() => {
+
+                copyProposalBtn.textContent = "Copy";
+
+                copyProposalBtn.disabled = false;
+
+            }, 2000);
+
+        } catch (error) {
+
+            proposalStatus.textContent =
+                "Unable to copy proposal. Please copy manually.";
+
+            proposalStatus.style.color = "#C0392B";
+
+            console.error(
+                "Proposal Clipboard Error:",
+                error
+            );
+
+        }
+
+    }
+);
+
+console.log(
+    "WorkMantra Proposal Regenerate and Copy loaded!"
+);
+
+
+
+// ========================================
+// MODULE 3 - DOWNLOAD PROPOSAL PDF
+// ========================================
+
+const downloadProposalBtn =
+    document.getElementById("downloadProposal");
+
+downloadProposalBtn.addEventListener(
+    "click",
+    async () => {
+
+        if (isProposalGenerating) return;
+
+        const proposal = proposalOutput.value.trim();
+
+        const title =
+            proposalTitle.value.trim() ||
+            "Business Proposal";
+
+        // Validate Proposal
+
+        if (!proposal) {
+
+            proposalStatus.textContent =
+                "Please generate a proposal first.";
+
+            proposalStatus.style.color = "#C0392B";
+
+            return;
+
+        }
+
+        // Start Loading
+
+        downloadProposalBtn.disabled = true;
+
+        downloadProposalBtn.textContent =
+            "Preparing PDF...";
+
+        proposalStatus.textContent =
+            "Preparing your professional proposal PDF...";
+
+        proposalStatus.style.color = "#688075";
+
+        try {
+
+            // Request PDF from Backend
+
+            const response = await fetch(
+                "/api/proposal/download",
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        title: title,
+                        proposal: proposal
+                    })
+
+                }
+            );
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to download proposal PDF."
+                );
+
+            }
+
+            // Convert Response to File
+
+            const blob = await response.blob();
+
+            const url = URL.createObjectURL(blob);
+
+            // Create Download Link
+
+            const link = document.createElement("a");
+
+            link.href = url;
+
+            link.download =
+                (
+                    title.replace(/[^a-zA-Z0-9_-]/g, "_")
+                        .slice(0, 100) || "Proposal"
+                ) + ".pdf";
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            link.remove();
+
+            setTimeout(() => {
+                URL.revokeObjectURL(url);
+            }, 1000);
+
+            proposalStatus.textContent =
+                "Proposal PDF download started!";
+
+            proposalStatus.style.color = "#35634C";
+
+        } catch (error) {
+
+            proposalStatus.textContent = error.message;
+
+            proposalStatus.style.color = "#C0392B";
+
+            console.error(
+                "PDF Download Error:",
+                error
+            );
+
+        } finally {
+
+            downloadProposalBtn.disabled = false;
+
+            downloadProposalBtn.textContent =
+                "↓ Download PDF";
+
+        }
+
+    }
+);
+
+console.log(
+    "WorkMantra Proposal PDF Export loaded!"
+);

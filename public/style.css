@@ -748,3 +748,505 @@ button {
         display: none;
     }
 }
+
+
+/* email studio CSS*/
+
+
+/* ========================================
+   MODULE 2 - EMAIL STUDIO
+======================================== */
+
+.email-studio[hidden] {
+    display: none !important;
+}
+
+.email-studio {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+    padding: 5px 4px 25px;
+}
+
+/* Email Studio Header */
+
+.email-studio-header {
+    margin-bottom: 28px;
+}
+
+.email-studio-header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: -1.8px;
+    margin: 12px 0 8px;
+    color: var(--ink);
+}
+
+.email-studio-header p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Two Column Layout */
+
+.email-studio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+/* Email Panels */
+
+.email-panel {
+    min-width: 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 5px 20px rgba(25, 46, 50, .04);
+}
+
+.email-panel h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 22px;
+    color: var(--ink);
+}
+
+/* Form Labels */
+
+.email-panel label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--ink);
+}
+
+/* Form Fields */
+
+.email-panel input,
+.email-panel select,
+.email-panel textarea {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--paper);
+    color: var(--ink);
+    outline: none;
+    transition: .2s ease;
+}
+
+.email-panel input:focus,
+.email-panel select:focus,
+.email-panel textarea:focus {
+    border-color: #789B87;
+    box-shadow: 0 0 0 3px rgba(185, 228, 207, .4);
+}
+
+.email-panel textarea {
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.email-panel input::placeholder,
+.email-panel textarea::placeholder {
+    color: var(--muted);
+}
+
+/* Tone and Length */
+
+.email-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+/* Generate Button */
+
+.email-generate {
+    width: 100%;
+    padding: 15px;
+    background: var(--mint);
+    color: var(--ink);
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: .2s ease;
+}
+
+.email-generate:hover {
+    background: #A5D8BC;
+    transform: translateY(-2px);
+}
+
+.email-generate:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Generated Email Output */
+
+#emailOutput {
+    min-height: 390px;
+    background: #FAF9F4;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+/* Email Action Buttons */
+
+.email-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.email-actions button {
+    padding: 11px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.email-actions button:hover {
+    background: var(--mint);
+    border-color: var(--mint);
+}
+
+.email-actions button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#copyEmail {
+    background: var(--lavender);
+}
+
+#emailStatus {
+    min-height: 18px;
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Responsive Email Studio */
+
+@media (max-width: 1100px) {
+    .email-studio-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .email-panel {
+        padding: 18px;
+    }
+
+    .email-studio-header h1 {
+        font-size: 30px;
+    }
+
+    .email-options {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    #emailOutput {
+        min-height: 300px;
+    }
+}
+
+
+
+/* ========================================
+   MODULE 3 - PROPOSAL STUDIO
+======================================== */
+
+/* Main Studio Container */
+
+.proposal-studio[hidden] {
+    display: none !important;
+}
+
+.proposal-studio {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+    padding: 5px 4px 25px;
+    box-sizing: border-box;
+}
+
+/* Studio Header */
+
+.proposal-studio-header {
+    margin-bottom: 25px;
+}
+
+.proposal-studio-header .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #688075;
+}
+
+.proposal-studio-header h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 10px 0;
+}
+
+.proposal-studio-header p {
+    font-size: 14px;
+    color: #718078;
+    line-height: 1.6;
+}
+
+/* Two Column Layout */
+
+.proposal-studio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+/* Proposal Panels */
+
+.proposal-panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 25px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.proposal-panel h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 24px;
+}
+
+/* Form Labels */
+
+.proposal-panel label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+}
+
+/* Form Fields */
+
+.proposal-panel input,
+.proposal-panel select,
+.proposal-panel textarea {
+    display: block;
+    width: 100%;
+    padding: 13px 14px;
+    margin-bottom: 18px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.proposal-panel textarea {
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.proposal-panel input::placeholder,
+.proposal-panel textarea::placeholder {
+    color: #8A9690;
+}
+
+.proposal-panel input:focus,
+.proposal-panel select:focus,
+.proposal-panel textarea:focus {
+    border-color: #78AB94;
+    box-shadow: 0 0 0 3px rgba(120, 171, 148, 0.15);
+}
+
+/* Budget, Timeline, Tone and Length */
+
+.proposal-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* Generate Proposal Button */
+
+.proposal-generate {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: var(--mint);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s,
+                transform 0.2s;
+}
+
+.proposal-generate:hover:not(:disabled) {
+    background: #A5D7BE;
+    transform: translateY(-1px);
+}
+
+/* Generated Proposal Output */
+
+#proposalOutput {
+    min-height: 650px;
+    background: #FAF9F4;
+    font-size: 14px;
+    line-height: 1.9;
+    padding: 20px;
+    resize: vertical;
+}
+
+/* Action Buttons */
+
+.proposal-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.proposal-actions button {
+    padding: 11px 8px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.proposal-actions button:hover:not(:disabled) {
+    background: var(--mint);
+}
+
+/* Download PDF Button */
+
+.proposal-download {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: var(--lavender);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.proposal-download:hover:not(:disabled) {
+    background: #C9BFEA;
+}
+
+/* Disabled Button State */
+
+.proposal-studio button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Keyboard Accessibility */
+
+.proposal-studio button:focus-visible {
+    outline: 2px solid #78AB94;
+    outline-offset: 3px;
+}
+
+/* Status Message */
+
+#proposalStatus {
+    min-height: 20px;
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #688075;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1100px) {
+
+    .proposal-studio-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #proposalOutput {
+        min-height: 450px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .proposal-panel {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .proposal-studio-header h1 {
+        font-size: 27px;
+    }
+
+    .proposal-options {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .proposal-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #proposalOutput {
+        min-height: 350px;
+    }
+
+}
+
+/* END OF PROPOSAL STUDIO CSS */

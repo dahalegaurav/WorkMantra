@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -94,6 +93,348 @@
 
         <section class="workspace-content">
 
+            <!-- Email Studio Interface -->
+
+            <!-- MODULE 2 - EMAIL STUDIO -->
+
+            <section id="emailStudio" class="email-studio" hidden>
+
+                <div class="email-studio-header">
+                    <span class="eyebrow">WORKMANTRA / EMAIL STUDIO</span>
+
+                    <h1>Email Studio</h1>
+
+                    <p>Create professional emails with your AI assistant.</p>
+                </div>
+
+                <div class="email-studio-grid">
+
+                    <!-- Email Configuration -->
+                    <div class="email-panel">
+
+                        <h2>Compose Email</h2>
+
+                        <label for="emailPurpose">Email Purpose</label>
+                        <select id="emailPurpose">
+                            <option>Professional Email</option>
+                            <option>Follow-up Email</option>
+                            <option>Business Inquiry</option>
+                            <option>Meeting Request</option>
+                            <option>Apology Email</option>
+                            <option>Thank You Email</option>
+                            <option>Status Update</option>
+                            <option>Complaint Email</option>
+                            <option>Custom Email</option>
+                        </select>
+
+                        <label for="emailRecipient">Recipient</label>
+                        <input type="text" id="emailRecipient"
+                            placeholder="e.g. Customer, Manager, Team">
+
+                        <label for="emailSubject">Subject</label>
+                        <input type="text" id="emailSubject"
+                            placeholder="Leave blank to generate automatically">
+
+                        <label for="emailInstructions">Instructions</label>
+                        <textarea id="emailInstructions" rows="5"
+                            placeholder="Describe what you want to communicate..."></textarea>
+
+                        <div class="email-options">
+
+                            <div>
+                                <label for="emailTone">Tone</label>
+                                <select id="emailTone">
+                                    <option>Professional</option>
+                                    <option>Formal</option>
+                                    <option>Friendly</option>
+                                    <option>Polite</option>
+                                    <option>Persuasive</option>
+                                    <option>Direct</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="emailLength">Length</label>
+                                <select id="emailLength">
+                                    <option>Short</option>
+                                    <option>Medium</option>
+                                    <option>Detailed</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <button type="button" id="generateEmail" class="email-generate">
+                            Generate Email
+                        </button>
+
+                    </div>
+
+                    <!-- Email Output -->
+                    <div class="email-panel">
+
+                        <h2>Generated Email</h2>
+
+                        <textarea id="emailOutput"
+                            placeholder="Your generated email will appear here..."
+                            rows="16"></textarea>
+
+                        <div class="email-actions">
+
+                            <button type="button" id="rewriteEmail">Rewrite</button>
+                            <button type="button" id="improveEmail">Improve</button>
+                            <button type="button" id="regenerateEmail">Regenerate</button>
+                            <button type="button" id="copyEmail">Copy</button>
+
+                        </div>
+
+                        <p id="emailStatus" role="status"></p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+<!-- ========================================
+     MODULE 3 - PROPOSAL STUDIO
+========================================= -->
+
+<section id="proposalStudio" class="proposal-studio" hidden>
+
+    <!-- Studio Header -->
+
+    <div class="proposal-studio-header">
+
+        <span class="eyebrow">
+            WORKMANTRA / PROPOSAL STUDIO
+        </span>
+
+        <h1>Proposal Studio</h1>
+
+        <p>
+            Create compelling and professional business
+            proposals with your AI assistant.
+        </p>
+
+    </div>
+
+    <div class="proposal-studio-grid">
+
+        <!-- Proposal Configuration -->
+
+        <div class="proposal-panel">
+
+            <h2>Create Proposal</h2>
+
+            <!-- Proposal Type -->
+
+            <label for="proposalType">Proposal Type</label>
+
+            <select id="proposalType">
+                <option>Business Proposal</option>
+                <option>Project Proposal</option>
+                <option>Freelance Proposal</option>
+                <option>Service Proposal</option>
+                <option>Sales Proposal</option>
+                <option>Marketing Proposal</option>
+                <option>Software Development Proposal</option>
+                <option>Partnership Proposal</option>
+                <option>Consulting Proposal</option>
+                <option>Custom Proposal</option>
+            </select>
+
+            <!-- Project Title -->
+
+            <label for="proposalTitle">Project Title</label>
+
+            <input
+                type="text"
+                id="proposalTitle"
+                placeholder="e.g. Website Development Project"
+            >
+
+            <!-- Client Name -->
+
+            <label for="proposalClient">Client Name</label>
+
+            <input
+                type="text"
+                id="proposalClient"
+                placeholder="Enter client or company name"
+            >
+
+            <!-- Company Name -->
+
+            <label for="proposalCompany">Your Company Name</label>
+
+            <input
+                type="text"
+                id="proposalCompany"
+                placeholder="Enter your business name"
+            >
+
+            <!-- Project Description -->
+
+            <label for="proposalDescription">
+                Project Description
+            </label>
+
+            <textarea
+                id="proposalDescription"
+                rows="5"
+                placeholder="Describe the project, requirements and objectives..."
+            ></textarea>
+
+            <!-- Scope of Work -->
+
+            <label for="proposalScope">Scope of Work</label>
+
+            <textarea
+                id="proposalScope"
+                rows="4"
+                placeholder="Describe services, responsibilities and deliverables..."
+            ></textarea>
+
+            <!-- Budget and Timeline -->
+
+            <div class="proposal-options">
+
+                <div>
+
+                    <label for="proposalBudget">
+                        Estimated Budget
+                    </label>
+
+                    <input
+                        type="text"
+                        id="proposalBudget"
+                        placeholder="e.g. INR 25,000"
+                    >
+
+                </div>
+
+                <div>
+
+                    <label for="proposalTimeline">
+                        Project Timeline
+                    </label>
+
+                    <input
+                        type="text"
+                        id="proposalTimeline"
+                        placeholder="e.g. 30 days"
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- Tone and Length -->
+
+            <div class="proposal-options">
+
+                <div>
+
+                    <label for="proposalTone">Tone</label>
+
+                    <select id="proposalTone">
+                        <option>Professional</option>
+                        <option>Formal</option>
+                        <option>Persuasive</option>
+                        <option>Friendly</option>
+                        <option>Executive</option>
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="proposalLength">Length</label>
+
+                    <select id="proposalLength">
+                        <option>Short</option>
+                        <option selected>Medium</option>
+                        <option>Detailed</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- Generate Button -->
+
+            <button
+                type="button"
+                id="generateProposal"
+                class="proposal-generate"
+            >
+                Generate Proposal
+            </button>
+
+        </div>
+
+        <!-- Generated Proposal Panel -->
+
+        <div class="proposal-panel">
+
+            <h2>Generated Proposal</h2>
+
+            <textarea
+                id="proposalOutput"
+                rows="25"
+                placeholder="Your AI-generated business proposal will appear here..."
+            ></textarea>
+
+            <!-- Proposal Actions -->
+
+            <div class="proposal-actions">
+
+                <button type="button" id="rewriteProposal">
+                    Rewrite
+                </button>
+
+                <button type="button" id="improveProposal">
+                    Improve
+                </button>
+
+                <button type="button" id="regenerateProposal">
+                    Regenerate
+                </button>
+
+                <button type="button" id="copyProposal">
+                    Copy
+                </button>
+
+            </div>
+
+            <!-- Export Proposal -->
+
+            <button
+                type="button"
+                id="downloadProposal"
+                class="proposal-download"
+            >
+                ↓ Download PDF
+            </button>
+
+            <!-- Status Message -->
+
+            <p id="proposalStatus" role="status"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- END OF PROPOSAL STUDIO -->
+
+
+
+
             <div class="welcome-section" id="welcome">
                 <div class="eyebrow">
                     <span class="eyebrow-line"></span>
@@ -177,6 +518,7 @@
         </section>
     </main>
 </div>
+
 
 <script src="app.js"></script>
 </body>
