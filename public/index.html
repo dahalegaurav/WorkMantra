@@ -382,11 +382,46 @@
 
             <h2>Generated Proposal</h2>
 
-            <textarea
-                id="proposalOutput"
-                rows="25"
-                placeholder="Your AI-generated business proposal will appear here..."
-            ></textarea>
+           
+<!-- Proposal Edit / Preview Tabs -->
+
+<div class="proposal-view-tabs">
+
+    <button
+        type="button"
+        id="proposalEditTab"
+        class="active"
+        aria-pressed="true"
+    >
+        Edit
+    </button>
+
+    <button
+        type="button"
+        id="proposalPreviewTab"
+        aria-pressed="false"
+    >
+        Preview
+    </button>
+
+</div>
+
+<!-- Editable Proposal Content -->
+
+<textarea
+    id="proposalOutput"
+    rows="25"
+    placeholder="Your AI-generated business proposal will appear here..."
+></textarea>
+
+<!-- Formatted Proposal Preview -->
+
+<div
+    id="proposalPreview"
+    class="proposal-preview"
+    hidden
+></div>
+
 
             <!-- Proposal Actions -->
 
@@ -519,6 +554,9 @@
     </main>
 </div>
 
+<script src="/vendor/marked/marked.umd.js"></script>
+
+<script src="/vendor/dompurify/purify.min.js"></script>
 
 <script src="app.js"></script>
 </body>

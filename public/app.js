@@ -1321,3 +1321,149 @@ downloadProposalBtn.addEventListener(
 console.log(
     "WorkMantra Proposal PDF Export loaded!"
 );
+
+
+// ========================================
+// PROPOSAL EDIT / PREVIEW FUNCTIONALITY
+// ========================================
+
+const proposalEditTab =
+    document.getElementById("proposalEditTab");
+
+const proposalPreviewTab =
+    document.getElementById("proposalPreviewTab");
+
+const proposalPreview =
+    document.getElementById("proposalPreview");
+
+let currentProposalView = "edit";
+
+
+// Render Formatted Proposal
+
+function renderProposalPreview() {
+
+    const content = proposalOutput.value.trim();
+
+    if (!content) {
+
+        proposalPreview.textContent =
+            "Generate a proposal to see its formatted preview.";
+
+        return;
+
+    }
+
+    // Verify libraries are loaded
+
+    if (!window.marked || !window.DOMPurify) {
+
+        proposalPreview.textContent =
+            "Preview libraries could not be loaded.";
+
+        return;
+
+    }
+
+    try {
+
+        // Convert Markdown into HTML
+
+        const html = window.marked.parse(content, {
+            gfm: true,
+            breaks: true
+        });
+
+        // Sanitize generated HTML
+
+        const safeHTML = window.DOMPurify.sanitize(
+            html,
+            {
+                ALLOWED_TAGS: [
+                    "h1", "h2", "h3", "h4",
+                    "h5", "h6", "p", "br",
+                    "strong", "em", "ul", "ol",
+                    "li", "table", "thead",
+                    "tbody", "tr", "th", "td",
+                    "hr", "blockquote", "pre", "code"
+                ],
+                ALLOWED_ATTR: []
+            }
+        );
+
+        // Display formatted proposal
+
+        proposalPreview.innerHTML = safeHTML;
+
+    } catch (error) {
+
+        proposalPreview.textContent =
+            "Unable to render proposal preview.";
+
+        console.error("Preview Error:", error);
+
+    }
+
+}
+
+
+// Switch Between Edit and Preview
+
+function switchProposalView(view) {
+
+    currentProposalView = view;
+
+    const isPreview = view === "preview";
+
+    proposalOutput.hidden = isPreview;
+
+    proposalPreview.hidden = !isPreview;
+
+    proposalEditTab.classList.toggle(
+        "active",
+        !isPreview
+    );
+
+    proposalPreviewTab.classList.toggle(
+        "active",
+        isPreview
+    );
+
+    proposalEditTab.setAttribute(
+        "aria-pressed",
+        String(!isPreview)
+    );
+
+    proposalPreviewTab.setAttribute(
+        "aria-pressed",
+        String(isPreview)
+    );
+
+    if (isPreview) {
+
+        renderProposalPreview();
+
+    }
+
+}
+
+
+// Edit Button Event
+
+proposalEditTab.addEventListener(
+    "click",
+    () => switchProposalView("edit")
+);
+
+
+// Preview Button Event
+
+proposalPreviewTab.addEventListener(
+    "click",
+    () => switchProposalView("preview")
+);
+
+
+console.log(
+    "WorkMantra Proposal Preview loaded successfully!"
+);

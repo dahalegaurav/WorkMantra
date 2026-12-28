@@ -1250,3 +1250,159 @@ button {
 }
 
 /* END OF PROPOSAL STUDIO CSS */
+
+
+/* ========================================
+   PROPOSAL EDIT / PREVIEW STYLING
+======================================== */
+
+.proposal-view-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 5px;
+    background: var(--paper);
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.proposal-view-tabs button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.proposal-view-tabs button:hover {
+    background: #E5E8DF;
+}
+
+.proposal-view-tabs button.active {
+    background: var(--mint);
+    color: var(--ink);
+}
+
+/* Hide inactive view */
+
+.proposal-preview[hidden],
+#proposalOutput[hidden] {
+    display: none !important;
+}
+
+/* Formatted Proposal Container */
+
+.proposal-preview {
+    min-height: 650px;
+    max-height: 850px;
+    overflow: auto;
+    padding: 24px;
+    background: #FAF9F4;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* Proposal Headings */
+
+.proposal-preview h1 {
+    font-size: 25px;
+    margin: 0 0 20px;
+}
+
+.proposal-preview h2 {
+    font-size: 19px;
+    margin: 24px 0 12px;
+}
+
+.proposal-preview h3 {
+    font-size: 16px;
+    margin: 20px 0 10px;
+}
+
+/* Paragraphs and Lists */
+
+.proposal-preview p {
+    margin: 10px 0;
+}
+
+.proposal-preview ul,
+.proposal-preview ol {
+    padding-left: 22px;
+    margin: 12px 0;
+}
+
+.proposal-preview li {
+    margin-bottom: 6px;
+}
+
+/* Professional Proposal Tables */
+
+.proposal-preview table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13px;
+}
+
+.proposal-preview th {
+    background: #192E32;
+    color: #FFFFFF;
+    padding: 12px;
+    text-align: left;
+    border: 1px solid var(--line);
+}
+
+.proposal-preview td {
+    padding: 11px;
+    border: 1px solid var(--line);
+    vertical-align: top;
+}
+
+.proposal-preview tbody tr:nth-child(even) {
+    background: var(--paper);
+}
+
+.proposal-preview tbody tr:hover {
+    background: #E8F3EC;
+}
+
+/* Additional Formatting */
+
+.proposal-preview strong {
+    font-weight: 700;
+}
+
+.proposal-preview hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 20px 0;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .proposal-preview {
+        padding: 15px;
+        min-height: 350px;
+    }
+
+    .proposal-preview table {
+        font-size: 12px;
+    }
+
+    .proposal-preview th,
+    .proposal-preview td {
+        padding: 8px;
+    }
+
+}

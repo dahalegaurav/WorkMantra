@@ -17,6 +17,26 @@ app.get("/", (req, res) => {
 // Serve frontend files
 app.use(express.static("public"));
 
+// ========================================
+// PROPOSAL PREVIEW LIBRARIES
+// ========================================
+
+// Marked - Markdown to HTML conversion
+app.use(
+    "/vendor/marked",
+    express.static(
+        __dirname + "/node_modules/marked/lib"
+    )
+);
+
+// DOMPurify - HTML sanitization
+app.use(
+    "/vendor/dompurify",
+    express.static(
+        __dirname + "/node_modules/dompurify/dist"
+    )
+);
+
 // Real AI Agent route
 
 app.post("/api/agent", async (req, res) => {
