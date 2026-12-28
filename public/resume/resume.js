@@ -608,51 +608,119 @@ function resizeResumePreviews() {
     // CONTINUE TO RESUME INFORMATION
     // ========================================
 
-    function useSelectedTemplate() {
+  
+function useSelectedTemplate() {
 
-        if (!resumeState.selectedTemplate) {
+    if (!resumeState.selectedTemplate) {
 
-            return;
-
-        }
-
-        elements.gallery.hidden = true;
-
-        elements.informationForm.hidden = false;
-        window.ResumeForm.open(resumeState.selectedTemplate);
-
-        updateProgress(2);
-
-        // Reset scroll position
-requestAnimationFrame(scrollResumeToTop);
-        elements.backButton.focus();
-
-        console.log(
-            "Selected resume template:",
-            resumeState.selectedTemplate
-        );
+        return;
 
     }
+
+    if (window.ResumeForm?.isGenerating()) {
+
+        return;
+
+    }
+
+
+    // Hide final preview if visible.
+
+    const finalPreview =
+        document.getElementById(
+            "resumeFinalPreview"
+        );
+
+    if (finalPreview) {
+
+        finalPreview.hidden = true;
+
+    }
+
+
+    // Open information form.
+
+    elements.gallery.hidden = true;
+
+    elements.informationForm.hidden = false;
+
+
+    window.ResumeForm.open(
+        resumeState.selectedTemplate
+    );
+
+
+    updateProgress(2);
+
+
+    elements.backButton.focus({
+        preventScroll: true
+    });
+
+
+    requestAnimationFrame(
+        scrollResumeToTop
+    );
+
+
+    console.log(
+        "Selected resume template:",
+        resumeState.selectedTemplate
+    );
+
+}
 
 
     // ========================================
     // BACK TO TEMPLATE GALLERY
     // ========================================
 
-    function backToTemplates() {
+function backToTemplates() {
 
-        elements.informationForm.hidden = true;
+    if (window.ResumeForm?.isGenerating()) {
 
-        elements.gallery.hidden = false;
-
-        updateProgress(1);
-       
-        requestAnimationFrame(scrollResumeToTop);
-        updateSelection();
-
-        elements.useButton.focus();
+        return;
 
     }
+
+
+    // Hide final resume preview.
+
+    const finalPreview =
+        document.getElementById(
+            "resumeFinalPreview"
+        );
+
+    if (finalPreview) {
+
+        finalPreview.hidden = true;
+
+    }
+
+
+    // Return to template gallery.
+
+    elements.informationForm.hidden = true;
+
+    elements.gallery.hidden = false;
+
+
+    updateProgress(1);
+
+    updateSelection();
+
+
+    elements.useButton.focus({
+        preventScroll: true
+    });
+
+
+    requestAnimationFrame(
+        scrollResumeToTop
+    );
+
+}
+
 
 
     // ========================================
@@ -917,739 +985,3 @@ function scrollResumeToTop() {
 }
 
 
-/* ========================================
-   WORKMANTRA - RESUME FORM CONTROLLER
-   ======================================== */
-
-(function () {
-
-    "use strict";
-
-    let initialized = false;
-    let selectedTemplate = null;
-    let entryCounter = 0;
-
-    const tags = {
-        skills: [],
-        certifications: [],
-        achievements: []
-    };
-
-    const $ = id => document.getElementById(id);
-
-
-    // ========================================
-    // DYNAMIC SECTION CONFIGURATION
-    // ========================================
-
-    const sections = {
-
-        experience: {
-            title: "Work Experience",
-            list: "rfExperienceList",
-            empty: "rfExperienceEmpty",
-            button: "rfAddExperience",
-            fields: [
-                ["role", "Job Title", "Software Developer"],
-                ["company", "Company Name", "Company name"],
-                ["duration", "Duration", "2024 - Present"],
-                ["description", "Responsibilities", "Describe your work", true]
-            ]
-        },
-
-        education: {
-            title: "Education",
-            list: "rfEducationList",
-            empty: "rfEducationEmpty",
-            button: "rfAddEducation",
-            fields: [
-                ["degree", "Degree / Qualification", "B.Sc. Computer Science"],
-                ["institution", "Institution", "University name"],
-                ["duration", "Duration", "2021 - 2024"]
-            ]
-        },
-
-        projects: {
-            title: "Project",
-            list: "rfProjectsList",
-            empty: "rfProjectsEmpty",
-            button: "rfAddProject",
-            fields: [
-                ["name", "Project Name", "Project name"],
-                ["description", "Project Description", "Describe your project", true]
-            ]
-        }
-
-    };
-
-
-    // ========================================
-    // CREATE HTML ELEMENT
-    // ========================================
-
-    function createElement(tag, className, text) {
-
-        const element = document.createElement(tag);
-
-        if (className) {
-            element.className = className;
-        }
-
-        if (text !== undefined) {
-            element.textContent = text;
-        }
-
-        return element;
-
-    }
-
-
-    // ========================================
-    // ADD DYNAMIC ENTRY
-    // ========================================
-
-    function addEntry(type) {
-
-        const config = sections[type];
-
-        const item = createElement(
-            "div",
-            "rf-dynamic-item"
-        );
-
-        const header = createElement(
-            "div",
-            "rf-dynamic-header"
-        );
-
-        const title = createElement(
-            "span",
-            "rf-dynamic-title",
-            config.title
-        );
-
-        const remove = createElement(
-            "button",
-            "rf-remove-btn",
-            "Remove"
-        );
-
-        remove.type = "button";
-
-        remove.addEventListener("click", () => {
-
-            item.remove();
-
-            updateEmptyState(type);
-            updateForm();
-
-        });
-
-        header.append(title, remove);
-
-        const grid = createElement(
-            "div",
-            "rf-field-grid"
-        );
-
-        config.fields.forEach(field => {
-
-            const [key, labelText, placeholder, multiline] = field;
-
-            const wrapper = createElement(
-                "div",
-                multiline
-                    ? "rf-field rf-field-full"
-                    : "rf-field"
-            );
-
-            const input = createElement(
-                multiline ? "textarea" : "input"
-            );
-
-            input.id = `rfDynamic${++entryCounter}`;
-            input.dataset.field = key;
-            input.placeholder = placeholder;
-            input.maxLength = multiline ? 2000 : 200;
-
-            if (multiline) {
-                input.rows = 4;
-            } else {
-                input.type = "text";
-            }
-
-            const label = createElement(
-                "label",
-                "",
-                labelText
-            );
-
-            label.htmlFor = input.id;
-
-            wrapper.append(label, input);
-            grid.appendChild(wrapper);
-
-        });
-
-        item.append(header, grid);
-
-        $(config.list).appendChild(item);
-
-        updateEmptyState(type);
-        updateForm();
-
-        item.querySelector("input, textarea").focus();
-
-    }
-
-
-    // ========================================
-    // UPDATE EMPTY STATE
-    // ========================================
-
-    function updateEmptyState(type) {
-
-        const config = sections[type];
-
-        $(config.empty).hidden =
-            $(config.list).children.length > 0;
-
-    }
-
-
-    // ========================================
-    // COLLECT DYNAMIC ENTRIES
-    // ========================================
-
-    function collectEntries(type) {
-
-        const config = sections[type];
-
-        return Array.from(
-            $(config.list).querySelectorAll(".rf-dynamic-item")
-        )
-        .map(item => {
-
-            const data = {};
-
-            item.querySelectorAll("[data-field]")
-                .forEach(input => {
-
-                    data[input.dataset.field] =
-                        input.value.trim();
-
-                });
-
-            return data;
-
-        })
-        .filter(item =>
-            Object.values(item).some(Boolean)
-        );
-
-    }
-
-
-    // ========================================
-    // TAG CONFIGURATION
-    // ========================================
-
-    const tagConfig = {
-
-        skills: {
-            input: "rfSkillInput",
-            button: "rfAddSkill",
-            list: "rfSkillsList"
-        },
-
-        certifications: {
-            input: "rfCertificationInput",
-            button: "rfAddCertification",
-            list: "rfCertificationsList"
-        },
-
-        achievements: {
-            input: "rfAchievementInput",
-            button: "rfAddAchievement",
-            list: "rfAchievementsList"
-        }
-
-    };
-
-
-    // ========================================
-    // ADD TAG
-    // ========================================
-
-    function addTag(type) {
-
-        const config = tagConfig[type];
-
-        const input = $(config.input);
-
-        const value = input.value.trim();
-
-        if (!value) return;
-
-        const duplicate = tags[type].some(
-            tag => tag.toLowerCase() === value.toLowerCase()
-        );
-
-        if (duplicate) {
-
-            setStatus("This item already exists.", "error");
-
-            return;
-
-        }
-
-        tags[type].push(value);
-
-        input.value = "";
-
-        renderTags(type);
-        updateForm();
-
-        input.focus();
-
-    }
-
-
-    // ========================================
-    // RENDER TAGS
-    // ========================================
-
-    function renderTags(type) {
-
-        const container = $(tagConfig[type].list);
-
-        container.replaceChildren();
-
-        tags[type].forEach((value, index) => {
-
-            const tag = createElement(
-                "span",
-                "rf-tag"
-            );
-
-            const text = createElement(
-                "span",
-                "rf-tag-text",
-                value
-            );
-
-            const remove = createElement(
-                "button",
-                "rf-tag-remove",
-                "×"
-            );
-
-            remove.type = "button";
-
-            remove.setAttribute(
-                "aria-label",
-                `Remove ${value}`
-            );
-
-            remove.addEventListener("click", () => {
-
-                tags[type].splice(index, 1);
-
-                renderTags(type);
-                updateForm();
-
-            });
-
-            tag.append(text, remove);
-
-            container.appendChild(tag);
-
-        });
-
-    }
-
-
-    // ========================================
-    // COLLECT COMPLETE RESUME DATA
-    // ========================================
-
-    function getData() {
-
-        return {
-
-            personalInfo: {
-
-                name: $("rfFullName").value.trim(),
-                role: $("rfRole").value.trim(),
-                email: $("rfEmail").value.trim(),
-                phone: $("rfPhone").value.trim(),
-                location: $("rfLocation").value.trim(),
-                portfolio: $("rfPortfolio").value.trim()
-
-            },
-
-            summary: $("rfSummary").value.trim(),
-
-            experience: collectEntries("experience"),
-
-            education: collectEntries("education"),
-
-            projects: collectEntries("projects"),
-
-            skills: [...tags.skills],
-
-            certifications: [...tags.certifications],
-
-            achievements: [...tags.achievements]
-
-        };
-
-    }
-
-
-    // ========================================
-    // SUMMARY CHARACTER COUNTER
-    // ========================================
-
-    function updateCharacterCount() {
-
-        $("rfSummaryCount").textContent =
-            $("rfSummary").value.length;
-
-    }
-
-
-    // ========================================
-    // RESUME COMPLETION
-    // ========================================
-
-    function updateCompletion() {
-
-        const data = getData();
-
-        const info = data.personalInfo;
-
-        const checks = [
-
-            Boolean(info.name),
-
-            Boolean(info.role),
-
-            Boolean(
-                (info.email && $("rfEmail").validity.valid)
-                || info.phone
-            ),
-
-            Boolean(info.location),
-
-            Boolean(data.summary),
-
-            data.skills.length > 0,
-
-            data.education.some(
-                item => item.degree && item.institution
-            ),
-
-            data.experience.some(
-                item => item.role && item.company
-            ) || data.projects.some(
-                item => item.name && item.description
-            )
-
-        ];
-
-        const completed = checks.filter(Boolean).length;
-
-        const percentage = Math.round(
-            completed / checks.length * 100
-        );
-
-        $("rfCompletionValue").textContent =
-            `${percentage}%`;
-
-        $("rfCompletionBar").style.width =
-            `${percentage}%`;
-
-        $("rfCompletionProgress").setAttribute(
-            "aria-valuenow",
-            percentage
-        );
-
-        $("rfGenerateResume").disabled =
-            !selectedTemplate ||
-            !info.name ||
-            !$("resumeDetailsForm").checkValidity();
-
-    }
-
-
-    // ========================================
-    // SCALE SELECTED TEMPLATE PREVIEW
-    // ========================================
-
-    function resizePreview() {
-
-        const container = $("rfSelectedTemplatePreview");
-
-        const frame = container.firstElementChild;
-
-        const resume = frame?.querySelector(".rs-document");
-
-        if (!resume || !container.clientWidth) return;
-
-        const style = getComputedStyle(container);
-
-        const width = container.clientWidth
-            - parseFloat(style.paddingLeft)
-            - parseFloat(style.paddingRight);
-
-        const scale = Math.min(
-            width / resume.offsetWidth,
-            1
-        );
-
-        if (!Number.isFinite(scale) || scale <= 0) return;
-
-        frame.style.width =
-            `${resume.offsetWidth * scale}px`;
-
-        frame.style.height =
-            `${resume.offsetHeight * scale}px`;
-
-        resume.style.transform = `scale(${scale})`;
-
-    }
-
-
-    // ========================================
-    // DISPLAY SELECTED TEMPLATE
-    // ========================================
-
-    function renderSelectedTemplate() {
-
-        if (!selectedTemplate) return;
-
-        const template =
-            window.ResumeTemplateRegistry.getById(
-                selectedTemplate
-            );
-
-        if (!template) return;
-
-        $("rfSelectedTemplateName").textContent =
-            template.name;
-
-        const container = $("rfSelectedTemplatePreview");
-
-        const frame = createElement("div");
-
-        frame.style.position = "relative";
-        frame.style.overflow = "hidden";
-        frame.style.flexShrink = "0";
-
-        frame.innerHTML =
-            window.ResumeRenderer.render(selectedTemplate);
-
-        const resume = frame.querySelector(".rs-document");
-
-        if (!resume) return;
-
-        resume.style.position = "absolute";
-        resume.style.top = "0";
-        resume.style.left = "0";
-        resume.style.transformOrigin = "top left";
-
-        container.replaceChildren(frame);
-
-        requestAnimationFrame(resizePreview);
-
-    }
-
-
-    // ========================================
-    // FORM STATUS MESSAGE
-    // ========================================
-
-    function setStatus(message, type = "") {
-
-        const status = $("rfFormStatus");
-
-        status.textContent = message;
-
-        status.classList.remove(
-            "rf-error",
-            "rf-success"
-        );
-
-        if (type) {
-            status.classList.add(`rf-${type}`);
-        }
-
-    }
-
-
-    // ========================================
-    // UPDATE FORM
-    // ========================================
-
-    function updateForm() {
-
-        updateCharacterCount();
-        updateCompletion();
-        setStatus("");
-
-    }
-
-
-    // ========================================
-    // HANDLE FORM SUBMISSION
-    // ========================================
-
-    function handleSubmit(event) {
-
-        event.preventDefault();
-
-        const data = getData();
-
-        if (!selectedTemplate || !data.personalInfo.name) {
-
-            setStatus(
-                "Please select a template and enter your name.",
-                "error"
-            );
-
-            return;
-
-        }
-
-        if (!$("resumeDetailsForm").reportValidity()) {
-            return;
-        }
-
-        setStatus(
-            "Resume details are ready. AI generation will be connected in the next step.",
-            "success"
-        );
-
-    }
-
-
-    // ========================================
-    // INITIALIZE FORM CONTROLLER
-    // ========================================
-
-    function initialize() {
-
-        if (initialized) return;
-
-        const form = $("resumeDetailsForm");
-
-        if (!form) return;
-
-        Object.keys(sections).forEach(type => {
-
-            $(sections[type].button)
-                .addEventListener("click", () => {
-                    addEntry(type);
-                });
-
-            updateEmptyState(type);
-
-        });
-
-        Object.keys(tagConfig).forEach(type => {
-
-            const config = tagConfig[type];
-
-            $(config.button)
-                .addEventListener("click", () => {
-                    addTag(type);
-                });
-
-            $(config.input)
-                .addEventListener("keydown", event => {
-
-                    if (event.key === "Enter") {
-
-                        event.preventDefault();
-
-                        addTag(type);
-
-                    }
-
-                });
-
-        });
-
-        form.addEventListener("input", updateForm);
-
-        form.addEventListener("submit", handleSubmit);
-
-        $("rfChangeTemplate")
-            .addEventListener("click", () => {
-
-                window.ResumeStudio.backToTemplates();
-
-            });
-
-        window.addEventListener("resize", resizePreview);
-
-        if (typeof ResizeObserver !== "undefined") {
-
-            const observer = new ResizeObserver(() => {
-
-                requestAnimationFrame(resizePreview);
-
-            });
-
-            observer.observe(
-                $("rfSelectedTemplatePreview")
-            );
-
-        }
-
-        initialized = true;
-
-        updateForm();
-
-        console.log(
-            "WorkMantra Resume Form initialized."
-        );
-
-    }
-
-
-    // ========================================
-    // OPEN FORM WITH SELECTED TEMPLATE
-    // ========================================
-
-    function open(templateId) {
-
-        initialize();
-
-        selectedTemplate = templateId;
-
-        renderSelectedTemplate();
-
-        updateForm();
-
-    }
-
-
-    // ========================================
-    // PUBLIC FORM API
-    // ========================================
-
-    window.ResumeForm = {
-
-        initialize,
-
-        open,
-
-        getData,
-
-        getSelectedTemplate: () => selectedTemplate
-
-    };
-
-})();

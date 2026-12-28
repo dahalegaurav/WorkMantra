@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/resume/templates/executive.css">
 
 <link rel="stylesheet" href="/resume/templates/creative.css">
-
+<link rel="stylesheet" href="/resume/resumePreview.css">
 <link rel="stylesheet" href="/resume/templates/minimal.css">
 <link rel="stylesheet" href="/resume/resumeForm.css">
 <link rel="stylesheet" href="/resume/templates/graduate.css">
@@ -1239,6 +1239,248 @@
 
 </section>
 
+
+<!-- ========================================
+     FINAL RESUME PREVIEW WORKSPACE
+     ======================================== -->
+
+<section
+    id="resumeFinalPreview"
+    class="resume-final-preview"
+    hidden
+>
+
+    <!-- Preview Header -->
+
+    <div class="rp-header">
+
+        <div>
+
+            <span class="rp-eyebrow">
+                RESUME STUDIO / FINAL PREVIEW
+            </span>
+
+            <h2>Your Resume</h2>
+
+            <p>
+                Review and personalize your professional resume.
+            </p>
+
+        </div>
+
+        <button
+            type="button"
+            id="rpBackToForm"
+            class="rp-secondary-btn"
+        >
+            &larr; Edit Information
+        </button>
+
+    </div>
+
+
+    <!-- Main Workspace -->
+
+    <div class="rp-layout">
+
+
+        <!-- Document Workspace -->
+
+        <div class="rp-document-panel">
+
+
+            <!-- Preview Toolbar -->
+
+            <div class="rp-toolbar">
+
+                <span id="rpTemplateName">
+                    Selected Template
+                </span>
+
+                <div class="rp-zoom-controls">
+
+                    <button
+                        type="button"
+                        id="rpZoomOut"
+                        aria-label="Zoom out"
+                    >
+                        &minus;
+                    </button>
+
+                    <span id="rpZoomValue">
+                        100%
+                    </span>
+
+                    <button
+                        type="button"
+                        id="rpZoomIn"
+                        aria-label="Zoom in"
+                    >
+                        +
+                    </button>
+
+                    <button
+                        type="button"
+                        id="rpFitWidth"
+                    >
+                        Fit Width
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Resume Document -->
+
+            <div
+                id="rpDocumentViewport"
+                class="rp-document-viewport"
+            >
+
+                <div
+                    id="rpDocumentFrame"
+                    class="rp-document-frame"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Resume Actions Sidebar -->
+
+        <aside class="rp-sidebar">
+
+
+            <!-- Generation Status -->
+
+            <div class="rp-card">
+
+                <span class="rp-eyebrow">
+                    GENERATION STATUS
+                </span>
+
+                <h3>Resume Prepared</h3>
+
+                <p
+                    id="rpGenerationStatus"
+                    role="status"
+                    aria-live="polite"
+                >
+                    Your resume is ready for review.
+                </p>
+
+            </div>
+
+
+            <!-- Resume Actions -->
+
+            <div class="rp-card">
+
+                <h3>Resume Actions</h3>
+
+                <button
+                    type="button"
+                    id="rpEditInformation"
+                    class="rp-action-btn"
+                >
+                    Edit Information
+                </button>
+
+                <button
+                    type="button"
+                    id="rpChangeTemplate"
+                    class="rp-action-btn"
+                >
+                    Change Template
+                </button>
+
+                <button
+                    type="button"
+                    id="rpReviewSuggestions"
+                    class="rp-action-btn"
+                    disabled
+                >
+                    Review AI Suggestions
+                </button>
+
+                <p id="rpSuggestionCount">
+                    No suggestions available.
+                </p>
+
+            </div>
+
+
+            <!-- Document Details -->
+
+            <div class="rp-card">
+
+                <h3>Document Information</h3>
+
+                <div class="rp-info-row">
+
+                    <span>Template</span>
+
+                    <strong id="rpSelectedDesign">
+                        --
+                    </strong>
+
+                </div>
+
+                <div class="rp-info-row">
+
+                    <span>Page format</span>
+
+                    <strong>A4</strong>
+
+                </div>
+
+                <div class="rp-info-row">
+
+                    <span>AI Enhancement</span>
+
+                    <strong id="rpAIStatus">
+                        --
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Resume Export -->
+
+            <div class="rp-card">
+
+                <h3>Export Resume</h3>
+
+                <p>
+                    Download your resume as a professional PDF.
+                </p>
+
+                <button
+                    type="button"
+                    id="rpDownloadPDF"
+                    class="rp-primary-btn"
+                    disabled
+                >
+                    Download PDF
+                </button>
+
+                <small>
+                    PDF export will be available in a later step.
+                </small>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+
 </section>
 
 
@@ -1394,6 +1636,7 @@
 <script src="/resume/resumeTemplates.js"></script>
 <script src="/resume/resumeRenderer.js"></script>
 <script src="/resume/resumeForm.js"></script>
+<script src="/resume/resumePreview.js"></script>
 <script src="/resume/resume.js"></script>
 
 <script src="app.js"></script>

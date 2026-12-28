@@ -6,6 +6,7 @@ const emailWriter = require("./tools/emailWriter");
 const proposalWriter = require("./tools/proposalWriter");
 const proposalContentWriter = require("./tools/proposalContentWriter");
 const proposalEditor = require("./tools/proposalEditor");
+const { generateResume } = require("./tools/resumeWriter");
 
 const {
     validateProposalInput,
@@ -44,6 +45,78 @@ app.use(
         __dirname + "/node_modules/dompurify/dist"
     )
 );
+
+
+
+/* ========================================
+   MODULE 4 - RESUME STUDIO API
+   ======================================== */
+
+
+// ========================================
+// GENERATE RESUME
+// POST /api/resume/generate
+// ========================================
+
+app.post("/api/resume/generate", async (req, res) => {
+
+    try {
+
+        // Prevent caching of personal resume information.
+
+        res.set("Cache-Control", "no-store");
+
+
+        // Generate structured resume content.
+
+        const result = await generateResume(req.body);
+
+
+        // Handle validation or generation errors.
+
+        if (!result.success) {
+
+            const statusCode =
+                result.errorCode === "VALIDATION_ERROR"
+                    ? 400
+                    : 500;
+
+            return res
+                .status(statusCode)
+                .json(result);
+
+        }
+
+
+        // Return successful resume response.
+
+        return res.status(200).json(result);
+
+
+    } catch (error) {
+
+        console.error(
+            "Resume Generation API Error:",
+            error.message
+        );
+
+        return res.status(500).json({
+
+            success: false,
+
+            selectedTool: "resume_writer",
+
+            errorCode: "INTERNAL_SERVER_ERROR",
+
+            message:
+                "Unable to generate resume. Please try again."
+
+        });
+
+    }
+
+});
+
 
 // Real AI Agent route
 
