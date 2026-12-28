@@ -235,14 +235,36 @@ userInput.addEventListener("keydown", (event) => {
     }
 });
 
-// Suggested prompts
-document.querySelectorAll(".suggestion").forEach(button => {
-    button.addEventListener("click", () => {
-        const prompt = button.dataset.prompt;
-        sendMessage(prompt);
-    });
-});
 
+// Suggested prompts and workspace shortcuts
+
+document.querySelectorAll(".suggestion")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const workspace =
+                button.dataset.workspace;
+
+            if (workspace) {
+
+                switchWorkspace(workspace);
+
+                return;
+
+            }
+
+            const prompt = button.dataset.prompt;
+
+            if (prompt) {
+
+                sendMessage(prompt);
+
+            }
+
+        });
+
+    });
 // New conversation
 newChat.addEventListener("click", () => {
     messages.innerHTML = "";
@@ -260,52 +282,113 @@ console.log("BriefPilot AI Agent frontend loaded successfully!");
 // ========================================
 
 
+
 // ========================================
 // WORKMANTRA WORKSPACE NAVIGATION
 // ========================================
 
-const emailStudio = document.getElementById("emailStudio");
+const emailStudio =
+    document.getElementById("emailStudio");
 
-const proposalStudio = document.getElementById("proposalStudio");
+const proposalStudio =
+    document.getElementById("proposalStudio");
 
-const composerArea = document.querySelector(".composer-area");
+const resumeStudio =
+    document.getElementById("resumeStudio");
 
-const navItems = document.querySelectorAll(".nav-item");
+const composerArea =
+    document.querySelector(".composer-area");
+
+const navItems =
+    document.querySelectorAll(".nav-item");
+
+const workspaceTitle =
+    document.querySelector(".topbar h3");
+
+const workspaceBreadcrumb =
+    document.querySelector(".breadcrumb strong");
+
+
+// ========================================
+// WORKSPACE CONFIGURATION
+// ========================================
+
+const workspaceConfig = {
+
+    assistant: {
+        title: "Creative workspace",
+        breadcrumb: "AI STUDIO"
+    },
+
+    email: {
+        title: "Email Studio",
+        breadcrumb: "EMAIL STUDIO"
+    },
+
+    proposal: {
+        title: "Proposal Studio",
+        breadcrumb: "PROPOSAL STUDIO"
+    },
+
+    resume: {
+        title: "Resume Studio",
+        breadcrumb: "RESUME STUDIO"
+    }
+
+};
+
+
+// ========================================
+// SWITCH WORKSPACE
+// ========================================
 
 function switchWorkspace(section) {
 
-    const supportedSections = [
-        "assistant",
-        "email",
-        "proposal"
-    ];
+    // Validate workspace
 
-    if (!supportedSections.includes(section)) {
+    if (!Object.hasOwn(workspaceConfig, section)) {
+
         return;
+
     }
+
 
     // Hide all workspaces
 
     welcome.style.display = "none";
+
     chatArea.style.display = "none";
+
     composerArea.style.display = "none";
 
     emailStudio.hidden = true;
+
     proposalStudio.hidden = true;
 
-    // AI Workspace
+    resumeStudio.hidden = true;
+
+
+    // ========================================
+    // MODULE 1 - AI WORKSPACE
+    // ========================================
 
     if (section === "assistant") {
 
         welcome.style.display =
-            messages.children.length === 0 ? "" : "none";
+            messages.children.length === 0
+                ? ""
+                : "none";
 
         chatArea.style.display = "";
+
         composerArea.style.display = "";
 
     }
 
-    // Email Studio
+
+    // ========================================
+    // MODULE 2 - EMAIL STUDIO
+    // ========================================
 
     else if (section === "email") {
 
@@ -313,7 +396,10 @@ function switchWorkspace(section) {
 
     }
 
-    // Proposal Studio
+
+    // ========================================
+    // MODULE 3 - PROPOSAL STUDIO
+    // ========================================
 
     else if (section === "proposal") {
 
@@ -321,20 +407,82 @@ function switchWorkspace(section) {
 
     }
 
-    // Update active sidebar item
+
+    // ========================================
+    // MODULE 4 - RESUME STUDIO
+    // ========================================
+
+    else if (section === "resume") {
+
+        resumeStudio.hidden = false;
+
+        if (window.ResumeStudio) {
+
+            window.ResumeStudio.initialize();
+
+        }
+
+    }
+
+
+    // ========================================
+    // UPDATE SIDEBAR ACTIVE STATE
+    // ========================================
 
     navItems.forEach(item => {
 
+        const isActive =
+            item.dataset.section === section;
+
         item.classList.toggle(
             "active",
-            item.dataset.section === section
+            isActive
         );
+
+        if (isActive) {
+
+            item.setAttribute(
+                "aria-current",
+                "page"
+            );
+
+        } else {
+
+            item.removeAttribute(
+                "aria-current"
+            );
+
+        }
 
     });
 
+
+    // ========================================
+    // UPDATE DASHBOARD HEADER
+    // ========================================
+
+    const config = workspaceConfig[section];
+
+    if (workspaceTitle) {
+
+        workspaceTitle.textContent =
+            config.title;
+
+    }
+
+    if (workspaceBreadcrumb) {
+
+        workspaceBreadcrumb.textContent =
+            config.breadcrumb;
+
+    }
+
 }
 
-// Sidebar Navigation Events
+
+// ========================================
+// SIDEBAR NAVIGATION EVENTS
+// ========================================
 
 navItems.forEach(item => {
 
@@ -342,31 +490,40 @@ navItems.forEach(item => {
 
         const section = item.dataset.section;
 
-        if (
-            section === "assistant" ||
-            section === "email" ||
-            section === "proposal"
-        ) {
+        if (!Object.hasOwn(
+            workspaceConfig,
+            section
+        )) {
 
-            event.preventDefault();
-
-            switchWorkspace(section);
+            return;
 
         }
+
+        event.preventDefault();
+
+        switchWorkspace(section);
 
     });
 
 });
 
-// New Chat Navigation
+
+// ========================================
+// NEW CHAT NAVIGATION
+// ========================================
 
 newChat.addEventListener("click", () => {
 
     switchWorkspace("assistant");
 
+    userInput.focus();
+
 });
 
-console.log("WorkMantra workspace navigation loaded!");
+
+console.log(
+    "WorkMantra workspace navigation loaded!"
+);
 
 
 // ========================================

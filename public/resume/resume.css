@@ -1,0 +1,2385 @@
+
+/* ========================================
+   WORKMANTRA RESUME STUDIO
+   ======================================== */
+
+.resume-studio,
+.resume-preview-modal {
+
+    --rs-primary: #192e32;
+    --rs-accent: #b9e4cf;
+    --rs-background: #f4f0e7;
+    --rs-white: #ffffff;
+    --rs-border: #dfded5;
+    --rs-muted: #688075;
+    --rs-text: #263c3e;
+    --rs-success: #397d66;
+
+    font-family: "DM Sans", sans-serif;
+    color: var(--rs-text);
+
+}
+
+.resume-studio *,
+.resume-preview-modal * {
+
+    box-sizing: border-box;
+
+}
+
+.resume-studio[hidden],
+.resume-studio [hidden] {
+
+    display: none !important;
+
+}
+
+.resume-studio {
+
+    width: 100%;
+    min-width: 0;
+    padding: 32px;
+    background: var(--rs-background);
+    min-height: 100%;
+
+}
+
+
+/* ========================================
+   STUDIO HEADER
+   ======================================== */
+
+.resume-studio-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 32px;
+
+}
+
+.resume-heading {
+
+    max-width: 700px;
+
+}
+
+.resume-eyebrow {
+
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--rs-muted);
+    margin-bottom: 12px;
+
+}
+
+.resume-heading h1 {
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    color: var(--rs-primary);
+    margin: 0 0 12px;
+
+}
+
+.resume-heading p {
+
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--rs-muted);
+    margin: 0;
+
+}
+
+.resume-header-tag {
+
+    padding: 10px 16px;
+    background: var(--rs-accent);
+    color: var(--rs-primary);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+
+}
+
+
+/* ========================================
+   PROGRESS STEPS
+   ======================================== */
+
+.resume-progress {
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--rs-white);
+    border: 1px solid var(--rs-border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 32px;
+
+}
+
+.resume-step {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--rs-muted);
+    font-size: 13px;
+    font-weight: 500;
+
+}
+
+.resume-step-number {
+
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f1ed;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+
+}
+
+.resume-step.active {
+
+    color: var(--rs-primary);
+    font-weight: 700;
+
+}
+
+.resume-step.active .resume-step-number {
+
+    background: var(--rs-primary);
+    color: var(--rs-white);
+
+}
+
+.resume-step.completed .resume-step-number {
+
+    background: var(--rs-accent);
+    color: var(--rs-primary);
+
+}
+
+.resume-step-line {
+
+    flex: 1;
+    min-width: 12px;
+    height: 1px;
+    background: var(--rs-border);
+
+}
+
+
+/* ========================================
+   GALLERY HEADER
+   ======================================== */
+
+.resume-gallery-heading {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+
+}
+
+.resume-gallery-heading h2 {
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 24px;
+    color: var(--rs-primary);
+    margin: 0 0 8px;
+
+}
+
+.resume-gallery-heading p {
+
+    font-size: 13px;
+    color: var(--rs-muted);
+    margin: 0;
+
+}
+
+#resumeTemplateCount {
+
+    font-size: 12px;
+    color: var(--rs-muted);
+    font-weight: 600;
+    white-space: nowrap;
+
+}
+
+
+/* ========================================
+   CATEGORY FILTERS
+   ======================================== */
+
+.resume-template-filters {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 26px;
+
+}
+
+.resume-filter {
+
+    border: 1px solid var(--rs-border);
+    background: var(--rs-white);
+    color: var(--rs-muted);
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s,
+                color 0.2s,
+                border-color 0.2s;
+
+}
+
+.resume-filter:hover {
+
+    background: var(--rs-accent);
+    border-color: var(--rs-accent);
+    color: var(--rs-primary);
+
+}
+
+.resume-filter.active {
+
+    background: var(--rs-primary);
+    border-color: var(--rs-primary);
+    color: var(--rs-white);
+
+}
+
+
+/* ========================================
+   TEMPLATE GRID
+   ======================================== */
+
+.resume-template-grid {
+
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 24px;
+
+}
+
+
+/* ========================================
+   TEMPLATE CARD
+   ======================================== */
+
+.resume-template-card {
+
+    position: relative;
+    min-width: 0;
+    background: var(--rs-white);
+    border: 1px solid var(--rs-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.25s,
+                box-shadow 0.25s,
+                border-color 0.25s;
+
+}
+
+.resume-template-card:hover {
+
+    transform: translateY(-4px);
+    border-color: var(--rs-muted);
+    box-shadow: 0 12px 30px
+        rgba(25, 46, 50, 0.08);
+
+}
+
+.resume-template-card.selected {
+
+    border-color: var(--rs-success);
+    box-shadow: 0 0 0 2px var(--rs-success);
+
+}
+
+
+/* ========================================
+   TEMPLATE PREVIEW AREA
+   ======================================== */
+
+.resume-template-preview {
+
+    position: relative;
+    height: 330px;
+    padding: 24px;
+    background: #eaece7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+}
+
+.resume-template-preview img {
+
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    box-shadow: 0 5px 20px
+        rgba(0, 0, 0, 0.12);
+
+}
+
+.resume-template-preview > svg {
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+}
+
+
+/* ========================================
+   TEMPLATE CATEGORY LABEL
+   ======================================== */
+
+.resume-template-badge {
+
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 6px 10px;
+    background: var(--rs-white);
+    color: var(--rs-primary);
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px
+        rgba(0, 0, 0, 0.05);
+
+}
+
+.resume-template-check {
+
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: var(--rs-success);
+    color: var(--rs-white);
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    z-index: 2;
+
+}
+
+.resume-template-card.selected
+.resume-template-check {
+
+    display: flex;
+
+}
+
+
+/* ========================================
+   TEMPLATE INFORMATION
+   ======================================== */
+
+.resume-template-info {
+
+    padding: 20px;
+
+}
+
+.resume-template-info h3 {
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 18px;
+    color: var(--rs-primary);
+    margin: 0 0 8px;
+
+}
+
+.resume-template-info p {
+
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--rs-muted);
+    min-height: 40px;
+    margin: 0 0 16px;
+
+}
+
+.resume-template-meta {
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+
+}
+
+.resume-template-meta span {
+
+    background: #f0f3ef;
+    color: var(--rs-muted);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 10px;
+    font-weight: 600;
+
+}
+
+
+/* ========================================
+   TEMPLATE CARD BUTTONS
+   ======================================== */
+
+.resume-template-actions {
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+
+}
+
+.resume-preview-btn,
+.resume-select-btn {
+
+    min-width: 0;
+    padding: 11px 8px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s,
+                border-color 0.2s,
+                color 0.2s;
+
+}
+
+.resume-preview-btn {
+
+    background: var(--rs-white);
+    border: 1px solid var(--rs-border);
+    color: var(--rs-primary);
+
+}
+
+.resume-preview-btn:hover {
+
+    background: var(--rs-background);
+
+}
+
+.resume-select-btn {
+
+    background: var(--rs-primary);
+    border: 1px solid var(--rs-primary);
+    color: var(--rs-white);
+
+}
+
+.resume-select-btn:hover {
+
+    background: #29464a;
+
+}
+
+.resume-template-card.selected
+.resume-select-btn {
+
+    background: var(--rs-accent);
+    color: var(--rs-primary);
+    border-color: var(--rs-accent);
+
+}
+
+
+/* ========================================
+   SELECTED TEMPLATE FOOTER
+   ======================================== */
+
+.resume-selection-footer {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-top: 32px;
+    padding: 24px;
+    background: var(--rs-white);
+    border: 1px solid var(--rs-border);
+    border-radius: 14px;
+
+}
+
+.resume-selected-info span {
+
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--rs-muted);
+    font-weight: 700;
+
+}
+
+.resume-selected-info h3 {
+
+    font-size: 18px;
+    color: var(--rs-primary);
+    margin: 6px 0;
+
+}
+
+.resume-selected-info p {
+
+    font-size: 12px;
+    color: var(--rs-muted);
+    margin: 0;
+
+}
+
+
+/* ========================================
+   PRIMARY BUTTON
+   ======================================== */
+
+.resume-primary-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 10px;
+    background: var(--rs-primary);
+    color: var(--rs-white);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+
+}
+
+.resume-primary-btn:hover:not(:disabled) {
+
+    background: #29464a;
+
+}
+
+.resume-primary-btn:disabled {
+
+    opacity: 0.45;
+    cursor: not-allowed;
+
+}
+
+
+/* ========================================
+   EMPTY STATE
+   ======================================== */
+
+.resume-empty-state {
+
+    padding: 70px 20px;
+    text-align: center;
+    background: var(--rs-white);
+    border: 1px dashed var(--rs-border);
+    border-radius: 14px;
+
+}
+
+.resume-empty-state h3 {
+
+    color: var(--rs-primary);
+    margin-bottom: 10px;
+
+}
+
+.resume-empty-state p {
+
+    color: var(--rs-muted);
+    font-size: 13px;
+
+}
+
+
+/* ========================================
+   TEMPLATE PREVIEW MODAL
+   ======================================== */
+
+.resume-preview-modal {
+
+    position: fixed;
+    inset: 0;
+    width: min(850px, 92vw);
+    max-width: 92vw;
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 18px;
+    background: var(--rs-white);
+    overflow: auto;
+    box-shadow: 0 25px 80px
+        rgba(0, 0, 0, 0.22);
+
+}
+
+.resume-preview-modal:not([open]) {
+
+    display: none;
+
+}
+
+.resume-preview-modal::backdrop {
+
+    background: rgba(15, 30, 33, 0.65);
+    backdrop-filter: blur(5px);
+
+}
+
+.resume-modal-container {
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+.resume-modal-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+    border-bottom: 1px solid var(--rs-border);
+
+}
+
+.resume-modal-header h2 {
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 22px;
+    color: var(--rs-primary);
+    margin: 0 0 8px;
+
+}
+
+.resume-modal-header p {
+
+    font-size: 13px;
+    color: var(--rs-muted);
+    margin: 0;
+
+}
+
+.resume-modal-close {
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--rs-background);
+    color: var(--rs-primary);
+    font-size: 22px;
+    cursor: pointer;
+
+}
+
+.resume-modal-preview {
+
+    padding: 30px;
+    background: #eaece7;
+    display: flex;
+    justify-content: center;
+    overflow: auto;
+
+}
+
+.resume-modal-preview img,
+.resume-modal-preview > svg {
+
+    display: block;
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+
+}
+
+.resume-modal-footer {
+
+    display: flex;
+    justify-content: flex-end;
+    padding: 20px 24px;
+    border-top: 1px solid var(--rs-border);
+
+}
+
+
+/* ========================================
+   RESUME INFORMATION FORM CONTAINER
+   ======================================== */
+
+.resume-information-form {
+
+    background: var(--rs-white);
+    border: 1px solid var(--rs-border);
+    border-radius: 16px;
+    padding: 30px;
+
+}
+
+.resume-information-form h2 {
+
+    font-family: "Space Grotesk", sans-serif;
+    color: var(--rs-primary);
+    font-size: 26px;
+    margin: 20px 0 10px;
+
+}
+
+.resume-information-form p {
+
+    color: var(--rs-muted);
+    font-size: 14px;
+    line-height: 1.6;
+
+}
+
+.resume-back-btn {
+
+    border: 1px solid var(--rs-border);
+    background: var(--rs-white);
+    color: var(--rs-primary);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+
+}
+
+.resume-back-btn:hover {
+
+    background: var(--rs-background);
+
+}
+
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+   ======================================== */
+
+.resume-studio button:focus-visible,
+.resume-preview-modal button:focus-visible {
+
+    outline: 3px solid var(--rs-success);
+    outline-offset: 3px;
+
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 1200px) {
+
+    .resume-template-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .resume-studio {
+
+        padding: 24px;
+
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .resume-studio {
+
+        padding: 18px;
+
+    }
+
+    .resume-studio-header {
+
+        flex-direction: column;
+        gap: 16px;
+
+    }
+
+    .resume-progress {
+
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 16px;
+
+    }
+
+    .resume-step {
+
+        flex: 1 1 40%;
+        font-size: 11px;
+
+    }
+
+    .resume-step-line {
+
+        display: none;
+
+    }
+
+    .resume-template-grid {
+
+        gap: 16px;
+
+    }
+
+    .resume-template-preview {
+
+        height: 270px;
+        padding: 16px;
+
+    }
+
+    .resume-template-info {
+
+        padding: 16px;
+
+    }
+
+    .resume-selection-footer {
+
+        flex-direction: column;
+        align-items: stretch;
+
+    }
+
+    .resume-gallery-heading {
+
+        align-items: flex-start;
+
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .resume-template-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .resume-template-preview {
+
+        height: 350px;
+
+    }
+
+    .resume-gallery-heading {
+
+        flex-direction: column;
+
+    }
+
+    .resume-gallery-heading h2 {
+
+        font-size: 21px;
+
+    }
+
+    .resume-modal-preview {
+
+        padding: 14px;
+
+    }
+
+    .resume-information-form {
+
+        padding: 18px;
+
+    }
+
+    .resume-header-tag {
+
+        white-space: normal;
+
+    }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION SUPPORT
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .resume-studio *,
+    .resume-preview-modal * {
+
+        transition: none !important;
+        animation: none !important;
+
+    }
+
+    .resume-template-card:hover {
+
+        transform: none;
+
+    }
+
+}
+
+
+
+/* ========================================
+   SHARED RESUME DOCUMENT ENGINE
+   ======================================== */
+
+.rs-document {
+
+    --template-color: #333333;
+
+    width: 794px;
+    min-height: 1123px;
+    flex-shrink: 0;
+    background: #ffffff;
+    color: #333333;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+
+}
+
+.rs-document * {
+
+    box-sizing: border-box;
+
+}
+
+.rs-document h1,
+.rs-document h2,
+.rs-document h3,
+.rs-document p {
+
+    margin: 0;
+
+}
+
+.rs-document .rs-header {
+
+    padding: 35px 40px;
+
+}
+
+.rs-document .rs-header h1 {
+
+    font-size: 34px;
+    line-height: 1.2;
+    color: var(--template-color);
+    letter-spacing: -0.8px;
+
+}
+
+.rs-document .rs-role {
+
+    font-size: 17px;
+    margin-top: 8px;
+
+}
+
+.rs-document .rs-contact {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 12px;
+    font-size: 12px;
+
+}
+
+.rs-document .rs-body {
+
+    padding: 10px 40px 40px;
+
+}
+
+.rs-document .rs-section {
+
+    margin-bottom: 22px;
+
+}
+
+.rs-document .rs-section h2 {
+
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--template-color);
+    border-bottom: 1px solid var(--template-color);
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+
+}
+
+.rs-document .rs-entry {
+
+    margin-bottom: 14px;
+
+}
+
+.rs-document .rs-entry h3 {
+
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 3px;
+
+}
+
+.rs-document .rs-entry-meta {
+
+    font-size: 12px;
+    color: #666666;
+    margin-bottom: 5px;
+
+}
+
+.rs-document .rs-list {
+
+    margin: 0;
+    padding-left: 18px;
+
+}
+
+.rs-document .rs-list li {
+
+    margin-bottom: 4px;
+
+}
+
+.rs-document .rs-sidebar {
+
+    min-width: 0;
+    padding: 32px 24px;
+
+}
+
+.rs-document .rs-main {
+
+    min-width: 0;
+    padding: 30px;
+
+}
+
+.rs-document .rs-main .rs-header {
+
+    padding: 0 0 28px;
+
+}
+
+.rs-document .rs-sidebar .rs-contact {
+
+    flex-direction: column;
+
+}
+
+
+/* ========================================
+   SCALED TEMPLATE PREVIEWS
+   ======================================== */
+
+.rs-preview-frame {
+
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+
+}
+
+.rs-preview-frame > .rs-document {
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: top left;
+
+}
+
+.resume-modal-preview {
+
+    align-items: flex-start;
+
+}
+
+
+/* ========================================
+   WORKMANTRA - RESUME INFORMATION FORM
+   MODULE 4 - RESUME STUDIO
+   ======================================== */
+
+
+/* ========================================
+   01. DESIGN VARIABLES
+   ======================================== */
+
+.resume-information-form {
+
+    --rf-primary: #192E32;
+    --rf-accent: #B9E4CF;
+    --rf-green: #397D66;
+    --rf-background: #F4F0E7;
+    --rf-white: #FFFFFF;
+    --rf-border: #DFDED5;
+    --rf-muted: #688075;
+    --rf-input: #FCFBF8;
+    --rf-danger: #B54747;
+
+    width: 100%;
+    min-width: 0;
+    padding-bottom: 35px;
+
+    color: var(--rf-primary);
+    font-family: "DM Sans", sans-serif;
+
+}
+
+.resume-information-form[hidden],
+.resume-information-form [hidden] {
+
+    display: none !important;
+
+}
+
+.resume-information-form * {
+
+    box-sizing: border-box;
+
+}
+
+
+/* ========================================
+   02. FORM HEADING
+   ======================================== */
+
+.rf-heading {
+
+    margin-bottom: 28px;
+
+}
+
+.rf-eyebrow {
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: var(--rf-muted);
+    text-transform: uppercase;
+
+}
+
+.rf-heading h2 {
+
+    margin: 10px 0;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+
+}
+
+.rf-heading p {
+
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--rf-muted);
+
+}
+
+
+/* ========================================
+   03. MAIN FORM LAYOUT
+   ======================================== */
+
+.rf-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(260px, 310px);
+
+    align-items: start;
+    gap: 24px;
+
+}
+
+.rf-form {
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+    margin: 0;
+
+}
+
+.rf-sidebar {
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    position: sticky;
+    top: 20px;
+
+    min-width: 0;
+
+}
+
+
+/* ========================================
+   04. FORM CARDS
+   ======================================== */
+
+.rf-card {
+
+    min-width: 0;
+
+    padding: 24px;
+
+    background: var(--rf-white);
+
+    border: 1px solid var(--rf-border);
+    border-radius: 16px;
+
+    box-shadow:
+        0 3px 12px rgba(25, 46, 50, 0.035);
+
+}
+
+.rf-card-heading {
+
+    margin-bottom: 22px;
+
+}
+
+.rf-card h3 {
+
+    margin: 0;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--rf-primary);
+
+}
+
+.rf-card-heading p,
+.rf-section-heading p {
+
+    margin: 6px 0 0;
+
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--rf-muted);
+
+}
+
+.rf-section-heading {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-bottom: 20px;
+
+}
+
+
+/* ========================================
+   05. FORM FIELD GRID
+   ======================================== */
+
+.rf-field-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px 16px;
+
+}
+
+.rf-field {
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+
+}
+
+.rf-field-full {
+
+    grid-column: 1 / -1;
+
+}
+
+.rf-field label {
+
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--rf-primary);
+
+}
+
+
+/* ========================================
+   06. INPUTS AND TEXTAREAS
+   ======================================== */
+
+.resume-information-form input,
+.resume-information-form textarea,
+.resume-information-form select {
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 14px;
+
+    background: var(--rf-input);
+
+    border: 1px solid var(--rf-border);
+    border-radius: 9px;
+
+    outline: none;
+
+    color: var(--rf-primary);
+
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+
+}
+
+.resume-information-form input,
+.resume-information-form select {
+
+    min-height: 44px;
+
+}
+
+.resume-information-form textarea {
+
+    min-height: 110px;
+    resize: vertical;
+
+}
+
+.resume-information-form input::placeholder,
+.resume-information-form textarea::placeholder {
+
+    color: #87918D;
+    opacity: 1;
+
+}
+
+.resume-information-form input:hover,
+.resume-information-form textarea:hover,
+.resume-information-form select:hover {
+
+    border-color: #AABDB4;
+
+}
+
+.resume-information-form input:focus,
+.resume-information-form textarea:focus,
+.resume-information-form select:focus {
+
+    background: var(--rf-white);
+    border-color: var(--rf-green);
+
+    box-shadow:
+        0 0 0 3px rgba(57, 125, 102, 0.10);
+
+}
+
+.resume-information-form [aria-invalid="true"] {
+
+    border-color: var(--rf-danger);
+
+}
+
+.rf-field-error {
+
+    font-size: 11px;
+    color: var(--rf-danger);
+
+}
+
+
+/* ========================================
+   07. CHARACTER COUNTER
+   ======================================== */
+
+.rf-character-count {
+
+    text-align: right;
+    font-size: 11px;
+    color: var(--rf-muted);
+
+}
+
+.rf-character-count span {
+
+    font-weight: 600;
+
+}
+
+
+/* ========================================
+   08. ADD BUTTONS
+   ======================================== */
+
+.rf-add-btn {
+
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 6px;
+
+    min-height: 36px;
+    padding: 9px 14px;
+
+    background: #E5F3EB;
+
+    border: 1px solid #CBE6D7;
+    border-radius: 8px;
+
+    color: #28654F;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+.rf-add-btn:hover:not(:disabled) {
+
+    background: var(--rf-accent);
+    border-color: var(--rf-accent);
+
+    transform: translateY(-1px);
+
+}
+
+.rf-add-btn:active:not(:disabled) {
+
+    transform: translateY(0);
+
+}
+
+
+/* ========================================
+   09. DYNAMIC ENTRY CARDS
+   ======================================== */
+
+.rf-dynamic-list {
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+}
+
+.rf-dynamic-item {
+
+    min-width: 0;
+
+    padding: 18px;
+
+    background: #FAFAF7;
+
+    border: 1px solid var(--rf-border);
+    border-radius: 12px;
+
+    animation: rfFadeIn 0.25s ease;
+
+}
+
+.rf-dynamic-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+    margin-bottom: 18px;
+
+}
+
+.rf-dynamic-title {
+
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--rf-primary);
+
+}
+
+.rf-dynamic-item .rf-field-grid {
+
+    gap: 16px;
+
+}
+
+.rf-dynamic-item textarea {
+
+    min-height: 90px;
+
+}
+
+.rf-remove-btn {
+
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 5px;
+
+    min-height: 32px;
+    padding: 6px 10px;
+
+    background: #FDF0F0;
+
+    border: 1px solid #F2DADA;
+    border-radius: 7px;
+
+    color: var(--rf-danger);
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+
+}
+
+.rf-remove-btn:hover {
+
+    background: #F8DCDC;
+
+}
+
+
+/* ========================================
+   10. EMPTY STATES
+   ======================================== */
+
+.rf-empty-message {
+
+    margin: 0;
+
+    padding: 24px 16px;
+
+    background: #FAFAF7;
+
+    border: 1px dashed #CDD8D0;
+    border-radius: 10px;
+
+    text-align: center;
+
+    color: var(--rf-muted);
+    font-size: 12px;
+    line-height: 1.7;
+
+}
+
+
+/* ========================================
+   11. INLINE INPUTS
+   ======================================== */
+
+.rf-inline-input {
+
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+
+}
+
+.rf-inline-input input {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+.rf-inline-input .rf-add-btn {
+
+    flex-shrink: 0;
+    padding: 10px 18px;
+
+}
+
+
+/* ========================================
+   12. SKILL AND CERTIFICATION TAGS
+   ======================================== */
+
+.rf-tag-list {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+}
+
+.rf-tag-list:not(:empty) {
+
+    margin-top: 16px;
+
+}
+
+.rf-tag {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    max-width: 100%;
+
+    padding: 7px 11px;
+
+    background: #E5F3EB;
+
+    border: 1px solid #CBE6D7;
+    border-radius: 20px;
+
+    color: #28654F;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+    animation: rfFadeIn 0.2s ease;
+
+}
+
+.rf-tag-text {
+
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+}
+
+.rf-tag-remove {
+
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+
+    color: #397D66;
+
+    font-size: 16px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+
+}
+
+.rf-tag-remove:hover {
+
+    background: #C5E5D4;
+
+}
+
+
+/* ========================================
+   13. SELECTED TEMPLATE PREVIEW
+   ======================================== */
+
+.rf-sidebar .rf-eyebrow {
+
+    margin-bottom: 10px;
+
+}
+
+#rfSelectedTemplateName {
+
+    margin-bottom: 16px;
+
+}
+
+.rf-template-preview {
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 240px;
+
+    padding: 16px;
+
+    background: #F0F1ED;
+
+    border: 1px solid #E4E7E0;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+.rf-template-preview:empty::after {
+
+    content: "Template preview will appear here";
+
+    align-self: center;
+
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--rf-muted);
+
+}
+
+.rf-template-preview .rs-preview-frame {
+
+    max-width: 100%;
+    margin: 0 auto;
+
+}
+
+.rf-template-selected {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    margin: 14px 0;
+    padding: 10px;
+
+    background: #E5F3EB;
+    border-radius: 8px;
+
+    color: #28654F;
+
+    font-size: 12px;
+    font-weight: 600;
+
+}
+
+.rf-template-selected::before {
+
+    content: "\2713";
+
+    font-weight: 700;
+
+}
+
+#rfChangeTemplate {
+
+    width: 100%;
+
+}
+
+
+/* ========================================
+   14. COMPLETION INDICATOR
+   ======================================== */
+
+.rf-progress-value {
+
+    margin: 15px 0 12px;
+
+    color: var(--rf-green);
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+
+}
+
+.rf-progress-track {
+
+    width: 100%;
+    height: 8px;
+
+    background: #E7ECE7;
+    border-radius: 20px;
+
+    overflow: hidden;
+
+}
+
+.rf-progress-bar {
+
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #397D66,
+        #81C5A6
+    );
+
+    border-radius: 20px;
+
+    transition: width 0.35s ease;
+
+}
+
+.rf-muted {
+
+    margin: 14px 0 0;
+
+    color: var(--rf-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+
+}
+
+
+/* ========================================
+   15. RESUME TIPS
+   ======================================== */
+
+.rf-tips ul {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    list-style: none;
+
+    padding: 0;
+    margin: 18px 0 0;
+
+}
+
+.rf-tips li {
+
+    position: relative;
+
+    padding-left: 20px;
+
+    color: var(--rf-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+
+}
+
+.rf-tips li::before {
+
+    content: "\2713";
+
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    color: var(--rf-green);
+
+    font-weight: 700;
+
+}
+
+
+/* ========================================
+   16. FORM FOOTER
+   ======================================== */
+
+.rf-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 16px;
+
+    margin-top: 28px;
+    padding: 20px 24px;
+
+    background: var(--rf-white);
+
+    border: 1px solid var(--rf-border);
+    border-radius: 14px;
+
+}
+
+#rfFormStatus {
+
+    flex: 1;
+    min-width: 0;
+
+    text-align: center;
+
+    color: var(--rf-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+
+}
+
+#rfFormStatus:empty {
+
+    display: none;
+
+}
+
+#rfFormStatus.rf-error {
+
+    color: var(--rf-danger);
+
+}
+
+#rfFormStatus.rf-success {
+
+    color: var(--rf-green);
+
+}
+
+
+/* ========================================
+   17. PRIMARY AND SECONDARY BUTTONS
+   ======================================== */
+
+.rf-primary-btn,
+.rf-secondary-btn {
+
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+    padding: 12px 20px;
+
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+.rf-primary-btn {
+
+    background: var(--rf-primary);
+
+    border: 1px solid var(--rf-primary);
+
+    color: var(--rf-white);
+
+}
+
+.rf-primary-btn:hover:not(:disabled) {
+
+    background: #29474A;
+    border-color: #29474A;
+
+    transform: translateY(-1px);
+
+}
+
+.rf-secondary-btn {
+
+    background: var(--rf-white);
+
+    border: 1px solid var(--rf-border);
+
+    color: var(--rf-primary);
+
+}
+
+.rf-secondary-btn:hover:not(:disabled) {
+
+    background: #F4F7F4;
+    border-color: #AABDB4;
+
+}
+
+.resume-information-form button:disabled {
+
+    opacity: 0.45;
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+.resume-information-form button:focus-visible {
+
+    outline: 2px solid var(--rf-green);
+    outline-offset: 3px;
+
+}
+
+
+/* ========================================
+   18. ANIMATIONS
+   ======================================== */
+
+@keyframes rfFadeIn {
+
+    from {
+
+        opacity: 0;
+        transform: translateY(6px);
+
+    }
+
+    to {
+
+        opacity: 1;
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ========================================
+   19. RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 1200px) {
+
+    .rf-layout {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(230px, 270px);
+
+        gap: 18px;
+
+    }
+
+    .rf-card {
+
+        padding: 20px;
+
+    }
+
+}
+
+@media (max-width: 1000px) {
+
+    .rf-layout {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .rf-sidebar {
+
+        position: static;
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        align-items: start;
+
+    }
+
+    .rf-sidebar > .rf-card:first-child {
+
+        grid-row: span 2;
+
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .rf-layout {
+
+        gap: 16px;
+
+    }
+
+    .rf-form,
+    .rf-sidebar {
+
+        gap: 14px;
+
+    }
+
+    .rf-sidebar {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .rf-sidebar > .rf-card:first-child {
+
+        grid-row: auto;
+
+    }
+
+    .rf-field-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 16px;
+
+    }
+
+    .rf-card {
+
+        padding: 18px;
+        border-radius: 12px;
+
+    }
+
+    .rf-heading h2 {
+
+        font-size: 26px;
+
+    }
+
+    .rf-dynamic-item {
+
+        padding: 14px;
+
+    }
+
+    .rf-section-heading {
+
+        align-items: flex-start;
+
+    }
+
+    .rf-footer {
+
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 16px;
+
+    }
+
+    .rf-footer button {
+
+        width: 100%;
+
+    }
+
+    .rf-inline-input .rf-add-btn {
+
+        padding: 10px 12px;
+
+    }
+
+}
+
+
+/* ========================================
+   20. REDUCED MOTION ACCESSIBILITY
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .resume-information-form *,
+    .resume-information-form *::before,
+    .resume-information-form *::after {
+
+        animation: none !important;
+        transition: none !important;
+
+    }
+
+}
+
+
+/* ========================================
+   END OF RESUME FORM CSS
+   ======================================== */
+/* ========================================
+   RESUME STUDIO SCROLL FIX
+   ======================================== */
+
+#resumeStudio:not([hidden]) {
+    height: 100%;
+    min-height: 0;
+    max-height: calc(100dvh - 80px);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+    padding-bottom: 35px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #A9C5B8 transparent;
+}
+
+/* Custom scrollbar */
+
+#resumeStudio::-webkit-scrollbar {
+    width: 7px;
+}
+
+#resumeStudio::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#resumeStudio::-webkit-scrollbar-thumb {
+    background: #A9C5B8;
+    border-radius: 10px;
+}
+
+#resumeStudio::-webkit-scrollbar-thumb:hover {
+    background: #397D66;
+}
+
+/* ========================================
+   RESPONSIVE TEMPLATE GALLERY
+   ======================================== */
+
+#resumeTemplateGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.resume-template-card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Tablet */
+
+@media (max-width: 1200px) {
+    #resumeTemplateGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    #resumeTemplateGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    #resumeStudio:not([hidden]) {
+        padding-bottom: 20px;
+    }
+}

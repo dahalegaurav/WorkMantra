@@ -1,0 +1,41 @@
+
+.rs-document.resume-classic {
+
+    --template-color: #222222;
+
+    font-family: Arial, sans-serif;
+
+}
+
+.resume-classic .rs-header {
+
+    text-align: center;
+    padding-bottom: 22px;
+
+}
+
+.resume-classic .rs-header h1 {
+
+    font-size: 32px;
+    text-transform: uppercase;
+
+}
+
+.resume-classic .rs-contact {
+
+    justify-content: center;
+
+}
+
+.resume-classic .rs-section h2 {
+
+    border-bottom: 1px solid #222222;
+    letter-spacing: 0.8px;
+
+}
+
+.resume-classic .rs-body {
+
+    padding: 5px 45px 40px;
+
+}

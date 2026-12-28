@@ -1,0 +1,50 @@
+
+.rs-document.resume-graduate {
+
+    --template-color: #315e90;
+
+}
+
+.resume-graduate .rs-header {
+
+    background: #315e90;
+    color: #ffffff;
+    text-align: center;
+    padding: 32px;
+
+}
+
+.resume-graduate .rs-header h1 {
+
+    color: #ffffff;
+    font-size: 34px;
+
+}
+
+.resume-graduate .rs-contact {
+
+    justify-content: center;
+    color: #eaf1fa;
+
+}
+
+.resume-graduate .rs-body {
+
+    padding: 25px 38px;
+
+}
+
+.resume-graduate .rs-section h2 {
+
+    background: #eaf1fa;
+    color: #315e90;
+    border: none;
+    padding: 8px 12px;
+
+}
+
+.resume-graduate .rs-entry {
+
+    padding-left: 8px;
+
+}

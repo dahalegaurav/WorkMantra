@@ -1,0 +1,49 @@
+
+.rs-document.resume-minimal {
+
+    --template-color: #444444;
+
+    font-family: Arial, sans-serif;
+
+}
+
+.resume-minimal .rs-header {
+
+    padding: 45px 48px 25px;
+
+}
+
+.resume-minimal .rs-header h1 {
+
+    font-size: 40px;
+    font-weight: 400;
+    letter-spacing: -1.5px;
+
+}
+
+.resume-minimal .rs-role {
+
+    color: #777777;
+
+}
+
+.resume-minimal .rs-body {
+
+    padding: 10px 48px 45px;
+
+}
+
+.resume-minimal .rs-section h2 {
+
+    border: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+
+}
+
+.resume-minimal .rs-section {
+
+    margin-bottom: 25px;
+
+}

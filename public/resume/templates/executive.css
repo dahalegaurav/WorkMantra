@@ -1,0 +1,43 @@
+
+.rs-document.resume-executive {
+
+    --template-color: #254d43;
+
+}
+
+.resume-executive .rs-header {
+
+    background: #254d43;
+    color: #ffffff;
+    text-align: center;
+    padding: 38px 35px;
+
+}
+
+.resume-executive .rs-header h1 {
+
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 38px;
+
+}
+
+.resume-executive .rs-contact {
+
+    justify-content: center;
+    color: #e7f0ec;
+
+}
+
+.resume-executive .rs-body {
+
+    padding: 30px 40px;
+
+}
+
+.resume-executive .rs-section h2 {
+
+    letter-spacing: 1.2px;
+    border-bottom: 2px solid #254d43;
+
+}

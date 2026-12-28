@@ -1,0 +1,53 @@
+
+.rs-document.resume-creative {
+
+    --template-color: #78598d;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+
+}
+
+.resume-creative .rs-sidebar {
+
+    grid-column: 2;
+    grid-row: 1;
+    background: #78598d;
+    color: #ffffff;
+
+}
+
+.resume-creative .rs-main {
+
+    grid-column: 1;
+    grid-row: 1;
+    padding: 35px 30px;
+
+}
+
+.resume-creative .rs-sidebar h2 {
+
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.5);
+
+}
+
+.resume-creative .rs-sidebar .rs-entry-meta {
+
+    color: #f2ebf7;
+
+}
+
+.resume-creative .rs-main .rs-section h2 {
+
+    background: #f2ebf7;
+    border: none;
+    padding: 7px 10px;
+
+}
+
+.resume-creative .rs-header h1 {
+
+    font-size: 36px;
+
+}

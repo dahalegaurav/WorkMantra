@@ -1,0 +1,42 @@
+
+.rs-document.resume-modern {
+
+    --template-color: #243e53;
+
+    display: grid;
+    grid-template-columns: 255px minmax(0, 1fr);
+
+}
+
+.resume-modern .rs-sidebar {
+
+    background: #243e53;
+    color: #ffffff;
+
+}
+
+.resume-modern .rs-sidebar h2 {
+
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.4);
+
+}
+
+.resume-modern .rs-sidebar .rs-entry-meta {
+
+    color: #dce5ed;
+
+}
+
+.resume-modern .rs-main {
+
+    padding: 38px 30px;
+
+}
+
+.resume-modern .rs-header {
+
+    border-bottom: 3px solid #243e53;
+    margin-bottom: 24px;
+
+}
