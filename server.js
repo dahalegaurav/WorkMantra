@@ -4,6 +4,14 @@ const express = require("express");
 const runAgent = require("./agent/agent");
 const emailWriter = require("./tools/emailWriter");
 const proposalWriter = require("./tools/proposalWriter");
+const proposalContentWriter = require("./tools/proposalContentWriter");
+const proposalEditor = require("./tools/proposalEditor");
+
+const {
+    validateProposalInput,
+    buildControlledProposal
+} = require("./tools/proposalValidator");
+
 const generateProposalPDF = require("./tools/proposalPDF");
 const app = express();
 const PORT = 3000;
@@ -164,6 +172,11 @@ app.post("/api/proposal/download", async (req, res) => {
 // MODULE 3 - PROPOSAL EDITING API
 // ========================================
 
+
+// ========================================
+// MODULE 3 - PROTECTED PROPOSAL EDITING API
+// ========================================
+
 app.post("/api/proposal/edit", async (req, res) => {
 
     try {
@@ -173,9 +186,9 @@ app.post("/api/proposal/edit", async (req, res) => {
             action,
             tone,
             length
-        } = req.body;
+        } = req.body || {};
 
-        // Validate Proposal Content
+        // Validate proposal content
 
         if (
             typeof proposal !== "string" ||
@@ -192,27 +205,9 @@ app.post("/api/proposal/edit", async (req, res) => {
 
         }
 
-        // Supported AI Actions
+        // Validate editing action
 
-        const actions = {
-
-            rewrite: `
-Rewrite the complete proposal using fresh,
-professional and persuasive wording.
-Preserve the original meaning and structure.
-`,
-
-            improve: `
-Improve the proposal's grammar, clarity,
-readability, structure and professionalism.
-Make the existing content more compelling.
-`
-
-        };
-
-        // Validate Action
-
-        if (!Object.hasOwn(actions, action)) {
+        if (!["rewrite", "improve"].includes(action)) {
 
             return res.status(400).json({
 
@@ -224,41 +219,39 @@ Make the existing content more compelling.
 
         }
 
-        // Prepare AI Prompt
+        console.log(
+            "Protected Proposal Editing:",
+            action
+        );
 
-        const prompt = `
+        // Execute protected AI editing engine
 
-${actions[action]}
+        const result = await proposalEditor(
 
-Requested Tone: ${tone || "Professional"}
+            proposal,
 
-Requested Length: ${length || "Medium"}
+            action,
 
-Original Proposal:
+            tone || "Professional",
 
-${proposal}
+            length || "Medium"
 
-STRICT REQUIREMENTS:
+        );
 
-- Preserve the original proposal meaning.
-- Preserve all client and company names.
-- Preserve the original budget and pricing.
-- Preserve the original project timeline.
-- Preserve the agreed scope and deliverables.
-- Do not invent new business information.
-- Do not introduce new contractual commitments.
-- Maintain professional section headings.
-- Return only the updated proposal.
-- Do not include introductory AI messages.
-- Do not provide explanations.
+        // Validate final response
 
-`;
+        if (
+            typeof result !== "string" ||
+            !result.trim()
+        ) {
 
-        // Execute AI Tool
+            throw new Error(
+                "AI returned an empty proposal."
+            );
 
-        const result = await proposalWriter(prompt);
+        }
 
-        // Return Updated Proposal
+        // Return updated proposal
 
         res.json({
 
@@ -273,7 +266,7 @@ STRICT REQUIREMENTS:
     } catch (error) {
 
         console.error(
-            "Proposal Editing Error:",
+            "Protected Proposal Editing Error:",
             error
         );
 
@@ -281,98 +274,210 @@ STRICT REQUIREMENTS:
 
             success: false,
 
-            message: "Unable to edit proposal."
+            message:
+                "Unable to edit proposal. Ensure the standard proposal headings are present and try again."
 
         });
 
     }
 
 });
+
+// app.post("/api/proposal/edit", async (req, res) => {
+
+//     try {
+
+//         const {
+//             proposal,
+//             action,
+//             tone,
+//             length
+//         } = req.body;
+
+//         // Validate Proposal Content
+
+//         if (
+//             typeof proposal !== "string" ||
+//             !proposal.trim()
+//         ) {
+
+//             return res.status(400).json({
+
+//                 success: false,
+
+//                 message: "Please provide a proposal."
+
+//             });
+
+//         }
+
+//         // Supported AI Actions
+
+//         const actions = {
+
+//             rewrite: `
+// Rewrite the complete proposal using fresh,
+// professional and persuasive wording.
+// Preserve the original meaning and structure.
+// `,
+
+//             improve: `
+// Improve the proposal's grammar, clarity,
+// readability, structure and professionalism.
+// Make the existing content more compelling.
+// `
+
+//         };
+
+//         // Validate Action
+
+//         if (!Object.hasOwn(actions, action)) {
+
+//             return res.status(400).json({
+
+//                 success: false,
+
+//                 message: "Invalid proposal action."
+
+//             });
+
+//         }
+
+//         // Prepare AI Prompt
+
+//         const prompt = `
+
+// ${actions[action]}
+
+// Requested Tone: ${tone || "Professional"}
+
+// Requested Length: ${length || "Medium"}
+
+// Original Proposal:
+
+// ${proposal}
+
+// STRICT REQUIREMENTS:
+
+// - Preserve the original proposal meaning.
+// - Preserve all client and company names.
+// - Preserve the original budget and pricing.
+// - Preserve the original project timeline.
+// - Preserve the agreed scope and deliverables.
+// - Do not invent new business information.
+// - Do not introduce new contractual commitments.
+// - Maintain professional section headings.
+// - Return only the updated proposal.
+// - Do not include introductory AI messages.
+// - Do not provide explanations.
+
+// `;
+
+//         // Execute AI Tool
+
+//         const result = await proposalWriter(prompt);
+
+//         // Return Updated Proposal
+
+//         res.json({
+
+//             success: true,
+
+//             selectedTool: "proposal_writer",
+
+//             aiResponse: result
+
+//         });
+
+//     } catch (error) {
+
+//         console.error(
+//             "Proposal Editing Error:",
+//             error
+//         );
+
+//         res.status(500).json({
+
+//             success: false,
+
+//             message: "Unable to edit proposal."
+
+//         });
+
+//     }
+
+// });
 
 
 // ========================================
 // MODULE 3 - PROPOSAL GENERATION API
 // ========================================
 
+
+// ========================================
+// MODULE 3 - HYBRID PROPOSAL GENERATION API
+// ========================================
+
 app.post("/api/proposal/generate", async (req, res) => {
 
     try {
 
-        const {
-            type,
-            title,
-            client,
-            company,
-            description,
-            scope,
-            budget,
-            timeline,
-            tone,
-            length
-        } = req.body;
+        // Step 1: Validate user input
 
-        // Validate required fields
+        const validation = validateProposalInput(
+            req.body || {}
+        );
 
-        if (
-            typeof description !== "string" ||
-            !description.trim()
-        ) {
+        if (!validation.valid) {
 
             return res.status(400).json({
 
                 success: false,
 
-                message:
-                    "Please provide a project description."
+                message: validation.errors.join(" "),
+
+                errors: validation.errors
 
             });
 
         }
 
-        // Prepare AI prompt
+        // Step 2: Collect validated proposal data
 
-        const prompt = `
+        const proposalData = validation.data;
 
-Create a complete professional business proposal
-using the following information.
+        console.log(
+            "Generating controlled proposal:",
+            proposalData.title
+        );
 
-Proposal Type: ${type || "Business Proposal"}
+        // Step 3: Generate AI narrative sections
 
-Project Title: ${title || "Generate suitable title"}
+        const sections = await proposalContentWriter(
+            proposalData
+        );
 
-Client Name: ${client || "[Client Name]"}
+        // Step 4: Build backend-controlled proposal
 
-Company Name: ${company || "[Company Name]"}
+        const result = buildControlledProposal(
+            proposalData,
+            sections
+        );
 
-Project Description: ${description}
+        // Step 5: Validate final output
 
-Scope of Work: ${scope || "Not specified"}
+        if (
+            typeof result !== "string" ||
+            !result.trim()
+        ) {
 
-Estimated Budget: ${budget || "To be discussed"}
+            throw new Error(
+                "Unable to build proposal content."
+            );
 
-Project Timeline: ${timeline || "To be discussed"}
+        }
 
-Tone: ${tone || "Professional"}
-
-Length: ${length || "Medium"}
-
-Requirements:
-
-- Follow the required proposal structure.
-- Include clear and professional headings.
-- Preserve the provided budget and timeline.
-- Do not invent missing business information.
-- Use placeholders wherever necessary.
-- Do not create unapproved contractual commitments.
-- Return only the complete proposal.
-
-`;
-
-        // Execute AI Proposal Writer
-
-        const result = await proposalWriter(prompt);
-
-        // Return successful response
+        // Step 6: Return successful response
 
         res.json({
 
@@ -387,7 +492,7 @@ Requirements:
     } catch (error) {
 
         console.error(
-            "Proposal Studio Error:",
+            "Hybrid Proposal Generation Error:",
             error
         );
 
@@ -395,13 +500,123 @@ Requirements:
 
             success: false,
 
-            message: "Unable to generate proposal."
+            message:
+                "Unable to generate proposal. Please try again."
 
         });
 
     }
 
 });
+
+// app.post("/api/proposal/generate", async (req, res) => {
+
+//     try {
+
+//         const {
+//             type,
+//             title,
+//             client,
+//             company,
+//             description,
+//             scope,
+//             budget,
+//             timeline,
+//             tone,
+//             length
+//         } = req.body;
+
+//         // Validate required fields
+
+//         if (
+//             typeof description !== "string" ||
+//             !description.trim()
+//         ) {
+
+//             return res.status(400).json({
+
+//                 success: false,
+
+//                 message:
+//                     "Please provide a project description."
+
+//             });
+
+//         }
+
+//         // Prepare AI prompt
+
+//         const prompt = `
+
+// Create a complete professional business proposal
+// using the following information.
+
+// Proposal Type: ${type || "Business Proposal"}
+
+// Project Title: ${title || "Generate suitable title"}
+
+// Client Name: ${client || "[Client Name]"}
+
+// Company Name: ${company || "[Company Name]"}
+
+// Project Description: ${description}
+
+// Scope of Work: ${scope || "Not specified"}
+
+// Estimated Budget: ${budget || "To be discussed"}
+
+// Project Timeline: ${timeline || "To be discussed"}
+
+// Tone: ${tone || "Professional"}
+
+// Length: ${length || "Medium"}
+
+// Requirements:
+
+// - Follow the required proposal structure.
+// - Include clear and professional headings.
+// - Preserve the provided budget and timeline.
+// - Do not invent missing business information.
+// - Use placeholders wherever necessary.
+// - Do not create unapproved contractual commitments.
+// - Return only the complete proposal.
+
+// `;
+
+//         // Execute AI Proposal Writer
+
+//         const result = await proposalWriter(prompt);
+
+//         // Return successful response
+
+//         res.json({
+
+//             success: true,
+
+//             selectedTool: "proposal_writer",
+
+//             aiResponse: result
+
+//         });
+
+//     } catch (error) {
+
+//         console.error(
+//             "Proposal Studio Error:",
+//             error
+//         );
+
+//         res.status(500).json({
+
+//             success: false,
+
+//             message: "Unable to generate proposal."
+
+//         });
+
+//     }
+
+// });
 
 
 // ========================================

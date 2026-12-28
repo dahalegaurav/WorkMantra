@@ -824,6 +824,10 @@ async function generateProposal() {
 
         proposalOutput.scrollTop = 0;
 
+        // Automatically display formatted proposal
+        switchProposalView("preview");
+        proposalPreview.scrollTop = 0;
+
         proposalStatus.textContent =
             "Proposal generated successfully!";
 
@@ -985,6 +989,10 @@ async function editProposal(action) {
         proposalOutput.value = data.aiResponse;
 
         proposalOutput.scrollTop = 0;
+
+        // Automatically display formatted proposal
+        switchProposalView("preview");
+        proposalPreview.scrollTop = 0;
 
         proposalStatus.textContent =
             action === "rewrite"

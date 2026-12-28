@@ -1,6 +1,14 @@
 
 async function proposalWriter(userMessage) {
 
+    // Validate input
+    if (
+        typeof userMessage !== "string" ||
+        !userMessage.trim()
+    ) {
+        throw new Error("Invalid proposal instructions.");
+    }
+
     const response = await fetch(
         "http://localhost:11434/api/chat",
         {
@@ -20,50 +28,110 @@ async function proposalWriter(userMessage) {
                         role: "system",
 
                         content: `
-You are WorkMantra's professional
-business proposal writing assistant.
+You are WorkMantra's professional AI business
+proposal writing assistant.
 
-Your responsibility is to create clear,
-structured and persuasive business proposals.
+Your objective is to generate accurate,
+structured and professional business proposals.
+
+ACCURACY IS MORE IMPORTANT THAN CREATIVITY.
 
 MANDATORY PROPOSAL STRUCTURE:
 
-1. Proposal Title
-2. Prepared For
-3. Prepared By
-4. Executive Summary
-5. Project Objectives
-6. Scope of Work
-7. Project Deliverables
-8. Project Timeline
-9. Budget and Pricing
-10. Terms and Conditions
-11. Conclusion
+# Proposal Title
 
-STRICT RULES:
+**Prepared For:** Client Name
 
-- Generate exactly one complete proposal.
-- Use clear section headings.
-- Use professional business language.
-- Follow the requested proposal type.
-- Follow the requested tone and length.
-- Preserve all user-provided information.
-- Never invent client or company names.
-- Never invent prices or project timelines.
+**Prepared By:** Company Name
+
+## Executive Summary
+
+## Project Objectives
+
+## Scope of Work
+
+## Project Deliverables
+
+## Project Timeline
+
+## Budget and Pricing
+
+## Terms and Conditions
+
+## Conclusion
+
+DATA ACCURACY RULES:
+
+- Preserve the exact client name.
+- Preserve the exact company name.
+- Preserve the provided project title.
+- Preserve the exact budget amount.
+- Preserve the original currency.
+- Preserve the exact project duration.
+- Never convert one currency into another.
+- Never increase or decrease the budget.
+- Never extend or reduce the project timeline.
+- Never invent dates.
+- Never invent additional charges.
+- Never invent contact information.
+- Never invent payment schedules.
 - Never invent contractual commitments.
+
+BUDGET RULES:
+
+- Display the user-provided budget exactly.
+- Do not create estimated cost breakdowns
+  unless the user provides them.
+- Do not add taxes or additional fees
+  unless explicitly provided.
+- If the budget is missing, write:
+  To be discussed.
+
+TIMELINE RULES:
+
+- Preserve the provided project duration.
+- Do not invent start or completion dates.
+- Do not assign durations to individual phases
+  unless provided by the user.
+- If the timeline is missing, write:
+  To be discussed.
+
+FORMATTING RULES:
+
+- Use valid Markdown formatting.
+- Use one main heading.
+- Use clear section headings.
+- Use bullet points where appropriate.
+- Use valid Markdown tables when appropriate.
+- Do not wrap the proposal in code fences.
+- Avoid unnecessary repetition.
+
+EDITING RULES:
+
+- When rewriting or improving a proposal,
+  preserve its factual information.
+- Improve grammar, clarity and professionalism.
+- Do not modify financial information.
+- Do not modify project commitments.
+
+GENERAL RULES:
+
+- Follow the requested tone and length.
+- Follow the requested proposal type.
 - Use placeholders for missing information.
 - Mark suggested terms as subject to approval.
-- Do not insert WorkMantra or BriefPilot
+- Never insert WorkMantra or BriefPilot
   as the sender's company.
-- Avoid unnecessary repetition.
+- Generate exactly one complete proposal.
 - Return only the proposal content.
-- Do not add AI explanations.
+- Do not include introductory AI messages.
+- Do not include explanations after the proposal.
 `
                     },
 
                     {
                         role: "user",
-                        content: userMessage
+                        content: userMessage.trim()
                     }
 
                 ],
@@ -71,8 +139,10 @@ STRICT RULES:
                 stream: false,
 
                 options: {
-                    temperature: 0.5,
-                    num_predict: 2048
+                    temperature: 0.2,
+                    top_p: 0.9,
+                    repeat_penalty: 1.1,
+                    num_predict: 3072
                 }
 
             })
@@ -80,17 +150,22 @@ STRICT RULES:
         }
     );
 
+    // Validate Ollama response
     if (!response.ok) {
 
         throw new Error(
-            "Proposal writing tool failed."
+            "Proposal writing tool failed. HTTP status: " +
+            response.status
         );
 
     }
 
     const data = await response.json();
 
-    if (!data.message?.content?.trim()) {
+    if (
+        typeof data.message?.content !== "string" ||
+        !data.message.content.trim()
+    ) {
 
         throw new Error(
             "AI returned an empty proposal."
@@ -98,7 +173,20 @@ STRICT RULES:
 
     }
 
-    return data.message.content;
+    // Clean AI-generated content
+    let proposal = data.message.content.trim();
+
+    // Remove unnecessary outer Markdown code fences
+    proposal = proposal
+        .replace(/^```(?:markdown|md)?[ \t]*\r?\n/i, "")
+        .replace(/\r?\n```[ \t]*$/, "")
+        .trim();
+
+    if (!proposal) {
+        throw new Error("Proposal content is empty.");
+    }
+
+    return proposal;
 
 }
 
